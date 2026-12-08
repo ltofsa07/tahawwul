@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kSonLMnllg+714TiNSVU1QI4HfrHewW0OxadhnvbcKI='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KQ6o6PMwl1bKk6onSxmh101k5U/UiGk1TbZvlAkJOkw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -224,6 +224,24 @@ textarea.field{min-height:84px}
 #toast.on{transform:none;opacity:1;pointer-events:auto}
 #toast button{font:700 15px var(--fu);text-decoration:underline;text-underline-offset:4px;flex:none}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
+/* البدائل */
+.alt{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.alt:last-child{border:0}
+.alt .tx{flex:1;text-align:start;font:500 16px/1.45 var(--fu)}
+.alt .tx small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
+.alt .go{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;color:var(--ink)}
+.alt .go svg{width:18px;height:18px}
+.alt .go.did{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.addrow{display:flex;gap:8px;margin:18px 0 6px}
+.addrow .field{flex:1}
+.addrow button{flex:none;width:52px;border-radius:14px;background:var(--ink);color:var(--bg);font:500 28px/1 var(--fu)}
+.pick{min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 14px;margin:16px 0 12px;border-radius:var(--r-l);background:var(--bg2)}
+.pick b{font:700 27px/1.4 var(--fd)}
+.pick small{color:var(--mute);margin-top:10px;font-size:14px}
+.chips.sm{gap:6px}.chips.sm button{padding:8px 13px;font-size:14px}
+.idea{border:1.5px dashed var(--line2)!important;background:none!important}
+.grp{margin-bottom:6px}
+.grp .card{padding:2px 16px}
 </style>
 </head>
 <body>
@@ -235,6 +253,7 @@ textarea.field{min-height:84px}
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.5" cy="6.5" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.5" fill="currentColor"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7.5 4L4 7.5 7.5 11M4 7.5h13M16.5 13l3.5 3.5-3.5 3.5M20 16.5H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs></svg>
 
@@ -242,12 +261,14 @@ textarea.field{min-height:84px}
 
 <main id="main">
   <section id="vToday" class="view"></section>
+  <section id="vAlts" class="view" hidden></section>
   <section id="vJourney" class="view" hidden></section>
   <section id="vHabits" class="view" hidden></section>
 </main>
 
 <nav class="tabs">
   <button data-tab="today" aria-current="page"><svg><use href="#i-today"/></svg>اليوم</button>
+  <button data-tab="alts"><svg><use href="#i-swap"/></svg>البدائل</button>
   <button data-tab="journey"><svg><use href="#i-grid"/></svg>التسعين</button>
   <button data-tab="habits"><svg><use href="#i-list"/></svg>عاداتي</button>
 </nav>
@@ -264,6 +285,8 @@ textarea.field{min-height:84px}
 <div class="sheet" id="shLog"><div class="grab"></div><div class="sh-h"><h3></h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shHabit"><div class="grab"></div><div class="sh-h"><h3>عادة</h3><button class="done" data-close>إلغاء</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shReview"><div class="grab"></div><div class="sh-h"><h3></h3><button class="done" data-close>لاحقاً</button></div><div class="sh-b"></div></div>
+<div class="sheet" id="shPick"><div class="grab"></div><div class="sh-h"><h3>عندي فراغ</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
+<div class="sheet" id="shAlt"><div class="grab"></div><div class="sh-h"><h3>نشاط بديل</h3><button class="done" data-close>إلغاء</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shSet"><div class="grab"></div><div class="sh-h"><h3>الإعدادات</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
 
 <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
@@ -271,7 +294,7 @@ textarea.field{min-height:84px}
 
 <script>
 'use strict';
-const VER='1.1';
+const VER='1.2';
 const KEY='tahawwul-v1';
 const LEN=90, BUILD=21, AUTO=66;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -307,7 +330,7 @@ let fH;try{fH=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day
 const hij=s=>{try{return fH?fH.format(parse(s)):''}catch(e){return ''}};
 
 // ———— الحالة ————
-function blank(){return{v:1,prog:null,habits:[],log:{},notes:{},checks:{},seen:{},history:[],settings:{theme:'auto',remind:'21:00'},flags:{}}}
+function blank(){return{v:1,prog:null,habits:[],alts:[],altLog:{},log:{},notes:{},checks:{},seen:{},history:[],settings:{theme:'auto',remind:'21:00'},flags:{}}}
 // تنظيف أي بيانات قبل استخدامها (من الجهاز أو من ملف نسخة): أنواع وقيم معروفة بس
 const isD=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
 const num=(x,d)=>typeof x==='number'&&isFinite(x)?x:d;
@@ -329,6 +352,11 @@ function clean(o){const b=blank();if(!o||typeof o!=='object')return b;
   for(const k of ['r21','r66'])if(o.checks&&o.checks[k]&&typeof o.checks[k]==='object'){const r={};for(const id in o.checks[k])if(ids.has(id)&&['keep','stop','auto','near','effort'].includes(o.checks[k][id]))r[id]=o.checks[k][id];b.checks[k]=r}
   if(o.seen&&typeof o.seen==='object')for(const k in o.seen)if(/^\d{1,2}$/.test(k))b.seen[k]=1;
   if(Array.isArray(o.history))b.history=o.history.slice(0,50).filter(c=>c&&isD(c.start)).map(c=>({start:c.start,cycle:Math.floor(num(c.cycle,1)),full:Math.floor(num(c.full,0))}));
+  const aids=new Set();
+  for(const a of Array.isArray(o.alts)?o.alts.slice(0,300):[]){if(!a||typeof a!=='object')continue;const id=str(a.id,40).replace(/[^a-z0-9]/gi,'');const tx=str(a.text,80).trim();
+    if(!id||!tx||aids.has(id))continue;aids.add(id);b.alts.push({id,text:tx,mins:[5,15,30,60].includes(a.mins)?a.mins:null,link:ids.has(a.link)?a.link:null})}
+  if(o.altLog&&typeof o.altLog==='object')for(const d in o.altLog){if(!isD(d)||!o.altLog[d]||typeof o.altLog[d]!=='object')continue;const e={};
+    for(const id in o.altLog[d])if(aids.has(id)){const n=Math.floor(num(o.altLog[d][id],0));if(n>0)e[id]=Math.min(n,99)}if(Object.keys(e).length)b.altLog[d]=e}
   const se=o.settings||{};b.settings.theme=['auto','light','dark'].includes(se.theme)?se.theme:'auto';b.settings.remind=/^\d{2}:\d{2}$/.test(se.remind)?se.remind:'21:00';
   const f=o.flags||{};b.flags={icsOffer:!!f.icsOffer,icsDone:!!f.icsDone};if(typeof f.lastBk==='number')b.flags.lastBk=f.lastBk;
   return b}
@@ -399,7 +427,7 @@ function applyTheme(){const t=st.settings.theme;if(t==='auto')delete document.do
 let tT;function toast(msg,act,fn){const t=$('#toast');$('span',t).textContent=msg;const b=$('button',t);b.hidden=!act;if(act){b.textContent=act;b.onclick=()=>{fn();t.classList.remove('on')}}
   t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),act?5000:2600)}
 const stack=[];
-function openSheet(el){if(stack.includes(el))return;stack.push(el);const z=20+stack.length*2;$('#scrim').style.zIndex=z-1;el.style.zIndex=z;$('#scrim').classList.add('on');el.classList.add('on');$('.sh-b',el).scrollTop=0}
+function openSheet(el){if(stack.includes(el))return;$('#toast').classList.remove('on');stack.push(el);const z=20+stack.length*2;$('#scrim').style.zIndex=z-1;el.style.zIndex=z;$('#scrim').classList.add('on');el.classList.add('on');$('.sh-b',el).scrollTop=0}
 function closeSheet(el){el=el||stack[stack.length-1];if(!el)return;const i=stack.indexOf(el);if(i<0)return;stack.splice(i,1);el.classList.remove('on');
   if(stack.length){$('#scrim').style.zIndex=20+stack.length*2-1}else $('#scrim').classList.remove('on');if(el.onclose){const f=el.onclose;el.onclose=null;f()}}
 $('#scrim').addEventListener('click',()=>closeSheet());
@@ -407,12 +435,12 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');i
 function confirm2(btn,label,fn){if(btn.dataset.arm){fn();return}const o=btn.textContent;btn.dataset.arm=1;btn.textContent=label;setTimeout(()=>{if(btn.isConnected){btn.textContent=o;delete btn.dataset.arm}},4000)}
 
 function setTab(t){tab=t;$$('.tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.tab===t));$$('.tabs button').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page')});
-  $('#vToday').hidden=t!=='today';$('#vJourney').hidden=t!=='journey';$('#vHabits').hidden=t!=='habits';$('#main').scrollTop=0;render()}
+  $('#vToday').hidden=t!=='today';$('#vAlts').hidden=t!=='alts';$('#vJourney').hidden=t!=='journey';$('#vHabits').hidden=t!=='habits';$('#main').scrollTop=0;render()}
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='today')sel=null;setTab(b.dataset.tab)}));
 
 function render(){applyTheme();const td=today();$('#hDate').textContent=fG.format(parse(td))+'، '+hij(td);
-  if(!st.prog){$('#vToday').innerHTML='';$('#vJourney').innerHTML='';$('#vHabits').innerHTML='';if($('#wiz').hidden)openWiz();return}
-  if(tab==='today')renderToday();else if(tab==='journey')renderJourney();else renderHabits()}
+  if(!st.prog){$('#vToday').innerHTML='';$('#vAlts').innerHTML='';$('#vJourney').innerHTML='';$('#vHabits').innerHTML='';if($('#wiz').hidden)openWiz();return}
+  if(tab==='today')renderToday();else if(tab==='alts')renderAlts();else if(tab==='journey')renderJourney();else renderHabits()}
 
 // ———— اليوم ————
 function renderToday(){const v=$('#vToday'),td=today(),date=sel||td,d=dayN(date),isT=date===td;let h='';
@@ -433,6 +461,7 @@ function renderToday(){const v=$('#vToday'),td=today(),date=sel||td,d=dayN(date)
   if(!hs.length)h+='<p class="muted small">ما فيه عادات في هذا اليوم.</p>';
   for(const x of hs)h+=habCard(x,date,d);
   h+='</div>';
+  if(isT&&hs.some(x=>x.kind==='quit'))h+=`<button class="ghost" data-act="pick" style="margin-top:6px">جتك الرغبة أو عندك فراغ؟ جرّب بديل</button>`;
   const soon=st.habits.filter(x=>!x.stopDay&&x.startDay>d).sort((a,b)=>a.startDay-b.startDay);
   if(soon.length&&isT){h+='<div class="sec-h">جاية بالتدريج</div><div class="card" style="padding:4px 16px">';
     for(const x of soon)h+=`<div class="up"><span>${esc(x.name)}</span><span>يوم ${N(x.startDay)}، بعد ${days(x.startDay-d)}</span></div>`;h+='</div>'}
@@ -486,6 +515,10 @@ document.addEventListener('click',e=>{
   const hb=e.target.closest('[data-hab]');if(hb){openLog(hb.dataset.hab);return}
   const ds=e.target.closest('[data-dis]');if(ds){const k=ds.dataset.dis;if(k==='ics')st.flags.icsDone=1;else st.seen[k.replace('ms','')]=1;save();render();return}
   const cell=e.target.closest('[data-day]');if(cell){const d=+cell.dataset.day;if(d<=dayN(today())){sel=d===dayN(today())?null:dateOf(d);setTab('today')}return}
+  const pf=e.target.closest('[data-pickfor]');if(pf){openPick(pf.dataset.pickfor);return}
+  const ad=e.target.closest('[data-altdo]');if(ad){logAlt(ad.dataset.altdo);return}
+  const ae=e.target.closest('[data-altedit]');if(ae){openAlt(st.alts.find(a=>a.id===ae.dataset.altedit));return}
+  const ai=e.target.closest('[data-idea]');if(ai){addAlt(ai.dataset.idea,+ai.dataset.m||null,ai.dataset.link||null);return}
   const hc=e.target.closest('[data-edit]');if(hc){openEditor('live',H(hc.dataset.edit));return}
   const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
   if(k==='goToday'){sel=null;render()}
@@ -496,6 +529,8 @@ document.addEventListener('click',e=>{
   else if(k==='newCycle')openWiz(true);
   else if(k==='toJourney')setTab('journey');
   else if(k==='addHabit')openEditor('live',null);
+  else if(k==='pick')openPick(null);
+  else if(k==='altAdd'){const i=$('#altIn');if(i&&i.value.trim())addAlt(i.value,null,null);else if(i)i.focus()}
 });
 function quick(id){const x=H(id),date=sel||today(),d=dayN(date),s=status(x,date),prev=getV(x,date);
   if(s==='done')setV(x,date,null);else setV(x,date,target(x,d));
@@ -511,6 +546,7 @@ function openLog(id){const x=H(id),date=sel||today(),d=dayN(date),t=target(x,d),
   else{const v=getV(x,date);h+=`<div class="stepper"><button data-st="1" aria-label="زيادة">+</button><input id="lv" inputmode="decimal" value="${N(v==null?t:v)}"><button data-st="-1" aria-label="نقص">−</button></div>
     <p class="unitline">${esc(x.unit)}</p><p class="verdict" id="vd"></p>
     <div class="row2" style="margin-top:10px"><button class="sec" data-set="t">الهدف (${N(t)})</button><button class="sec" data-set="0">صفر</button></div>`}
+  if(x.kind==='quit')h+=`<div style="margin-top:14px"><button class="sec" data-pickfor="${x.id}">جتك الرغبة؟ جرّب بديل</button></div>`;
   h+=`<div class="dots3"><i></i><i></i><i></i></div><p class="small muted">${planText(x)}. سلسلتك الحين ${N(hs.cur)}، وأطول سلسلة ${N(hs.best)}.</p>
   <div style="display:flex;justify-content:space-between;margin-top:8px"><button class="ghost" id="lClr">امسح تسجيل اليوم</button><button class="ghost" data-edit="${x.id}">عدّل العادة</button></div>`;
   $('.sh-b',el).innerHTML=h;
@@ -597,7 +633,7 @@ function drawEditor(){const x=ed.h,el=$('#shHabit');const live=ed.mode==='live'&
     else{const i=st.habits.findIndex(p=>p.id===x.id);st.habits[i]=x;toast('انحفظت')}
     save();closeSheet($('#shHabit'));if(ed.onDone)ed.onDone();render()};
   const del=$('#eDel');if(del)del.onclick=()=>{if(ed.mode==='wiz'){wz.picked=wz.picked.filter(p=>p.id!==x.id);closeSheet($('#shHabit'));drawWiz();return}
-    confirm2(del,'متأكد؟ اضغط مرة ثانية',()=>{st.habits=st.habits.filter(p=>p.id!==x.id);for(const k in st.log){delete st.log[k][x.id];if(!Object.keys(st.log[k]).length)delete st.log[k]}save();closeSheet($('#shHabit'));toast('انحذفت');render()})};
+    confirm2(del,'متأكد؟ اضغط مرة ثانية',()=>{for(const q of st.alts)if(q.link===x.id)q.link=null;st.habits=st.habits.filter(p=>p.id!==x.id);for(const k in st.log){delete st.log[k][x.id];if(!Object.keys(st.log[k]).length)delete st.log[k]}save();closeSheet($('#shHabit'));toast('انحذفت');render()})};
   const stop=$('#eStop');if(stop)stop.onclick=()=>{const o=st.habits.find(p=>p.id===x.id);if(o.stopDay)delete o.stopDay;else o.stopDay=Math.max(1,dayN(today()));save();closeSheet($('#shHabit'));toast(o.stopDay?'وقفتها. سجلها محفوظ':'رجعت');render()}}
 
 // ———— المراجعات ————
@@ -670,7 +706,8 @@ $('#wiz').addEventListener('change',e=>{if(e.target.id==='wDate'){wz.date=e.targ
 $('#wzBack').onclick=()=>{if(wz.next&&wz.step===1&&st.prog){$('#wiz').hidden=true;return}wz.step=Math.max(0,wz.step-1);drawWiz()};
 function finishWiz(){const r=$('#wRem');if(r&&r.value)wz.remind=r.value;assignStarts();const start=wizStart();
   if(wz.next&&st.prog){st.history.push({start:st.prog.start,cycle:st.prog.cycle,habits:st.habits.map(x=>({name:x.name,pct:habitPct(x,1,LEN)})),full:countFull()})}
-  st.prog={start,cycle:(st.prog?st.prog.cycle||1:0)+1};st.habits=wz.picked.map(p=>Object.assign(p,{rampEnd:BUILD}));st.checks={};st.seen={};
+  st.prog={start,cycle:(st.prog?st.prog.cycle||1:0)+1};const oldH=st.habits;st.habits=wz.picked.map(p=>Object.assign(p,{rampEnd:BUILD}));
+  for(const q of st.alts||[]){if(!q.link)continue;const o=oldH.find(h=>h.id===q.link);const n=o&&st.habits.find(h=>h.name===o.name);q.link=n?n.id:null}st.checks={};st.seen={};
   st.settings.remind=wz.remind;st.flags.icsOffer=1;st.flags.icsDone=0;save();$('#wiz').hidden=true;sel=null;setTab('today');
   toast(start===today()?'بدأت. يوم ١ من ٩٠':'جاهزة. تبدأ '+fGs.format(parse(start)))}
 
@@ -686,6 +723,76 @@ function icsText(){const p=st.prog,[hh,mm]=st.settings.remind.split(':'),td=toda
 async function shareFile(txt,name,type,title,hint){try{const f=new File([txt],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return true}}catch(e){if(e&&e.name==='AbortError')return false}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);if(hint)toast(hint);return true}catch(e){toast('ما قدرت أطلع الملف');return false}}
 async function exportIcs(){const ok=await shareFile(icsText(),'tahawwul.ics','text/calendar','تذكير تحوّل','افتح الملف واختر «إضافة الكل»');if(ok){st.flags.icsDone=1;save();render()}}
+
+// ———— البدائل ————
+// لما تترك عادة يبقى مكانها فراغ: مستودع أنشطة بديلة، وزر «عندي فراغ» يقترح منها
+const IDEAS=[['امشِ ١٠ دقائق',15],['اشرب كاس ماء',5],['اتصل بأحد من أهلك',15],['تمارين تمدد',5],['اقرأ صفحتين',15],['رتّب مكان واحد في البيت',15],
+ ['اكتب ٣ أشياء تحمد الله عليها',5],['أذكار أو ورد قصير',15],['تنفّس بعمق دقيقتين',5],['اطلع مشوار قصير',30],['تعلّم شي جديد ربع ساعة',15],['جرّب وصفة جديدة',60]];
+const HIDEAS={'القهوة':[['شاي أعشاب',5],['ماء بليمون',5]],'السكر والحلى':[['فاكهة',5],['حفنة مكسرات',5]],'وقت الجوال':[['خلّ الجوال بغرفة ثانية واقرأ',30],['امشِ بدون جوال',15]],
+ 'المشروبات الغازية':[['ماء فوار بليمون',5]],'التدخين':[['علك أو ماء بارد',5],['امشِ ٥ دقائق',5],['تنفّس بعمق دقيقتين',5]],'الأكل بعد ١٠ الليل':[['شاي أعشاب',5],['نم بدري',60]],
+ 'بدون جوال آخر ساعة قبل النوم':[['اقرأ كتاب ورقي',30],['رتّب أغراض بكرة',15]]};
+const MINS=[[5,'٥ دقائق'],[15,'ربع ساعة'],[30,'نص ساعة'],[60,'ساعة أو أكثر']];
+const minsTxt=m=>m==null?'':(MINS.find(x=>x[0]===m)||[0,''])[1];
+function altStats(id){let n=0,last=null;for(const d in st.altLog){const c=st.altLog[d][id];if(c){n+=c;if(!last||d>last)last=d}}return{n,last}}
+function addAlt(text,mins,link){text=String(text).trim().slice(0,80);if(!text)return;
+  if(st.alts.some(a=>a.text===text&&a.link===(link||null))){toast('موجودة من قبل');return}
+  st.alts.push({id:uid(),text,mins:[5,15,30,60].includes(mins)?mins:null,link:link&&H(link)?link:null});save();render();toast('انضافت للبدائل')}
+function logAlt(id){const d=today(),e=st.altLog[d]||(st.altLog[d]={});e[id]=(e[id]||0)+1;save();render();
+  toast('كفو. انحسبت لك','تراجع',()=>{const x=st.altLog[d];if(x&&x[id]){x[id]--;if(!x[id])delete x[id];if(!Object.keys(x).length)delete st.altLog[d]}save();render()})}
+function altGroups(){const out=[];const hs=st.habits.filter(h=>!h.stopDay&&(h.kind==='quit'||st.alts.some(a=>a.link===h.id)||HIDEAS[h.name]));
+  for(const h of hs)out.push({h,items:st.alts.filter(a=>a.link===h.id)});out.push({h:null,items:st.alts.filter(a=>!a.link||!hs.some(h=>h.id===a.link))});return out}
+function altRow(a){const s=altStats(a.id),td=(st.altLog[today()]||{})[a.id];
+  const meta=[minsTxt(a.mins),s.n?('سوّيتها '+(s.n===1?'مرة':s.n===2?'مرتين':qty(s.n,'مرة'))):''].filter(Boolean).join('، ');
+  return `<div class="alt"><button class="tx" data-altedit="${a.id}">${esc(a.text)}${meta?`<small>${meta}</small>`:''}</button><button class="go${td?' did':''}" data-altdo="${a.id}" aria-label="سوّيتها"><svg><use href="#i-chk"/></svg></button></div>`}
+function renderAlts(){const v=$('#vAlts');let h=`<h2 class="ttl">البدائل</h2><p class="muted" style="font-size:15px;line-height:1.7">لما تترك عادة يبقى مكانها فراغ. جهّز هنا أشياء تسويها بدالها، ولما يجيك الفراغ أو الرغبة اضغط «عندي فراغ».</p>
+  <div style="margin-top:16px"><button class="pri" data-act="pick">عندي فراغ</button></div>
+  <div class="addrow"><input class="field" id="altIn" placeholder="أضف نشاط بديل…" maxlength="80" enterkeyhint="done"><button data-act="altAdd" aria-label="أضف">+</button></div>`;
+  let wk=0;for(let i=0;i<7;i++){const e=st.altLog[addD(today(),-i)];if(e)for(const k in e)wk+=e[k]}
+  if(wk)h+=`<p class="small muted">هالأسبوع سوّيت ${wk===1?'بديل واحد':wk===2?'بديلين':qty(wk,'بديل')}.</p>`;
+  for(const g of altGroups()){const title=g.h?'بدل '+esc(g.h.name):'لأي وقت';
+    const used=new Set(st.alts.map(a=>a.text));const ideas=(g.h?(HIDEAS[g.h.name]||[]):(st.alts.length<6?IDEAS:[])).filter(i=>!used.has(i[0]));
+    if(!g.h&&!g.items.length&&!ideas.length)continue;
+    h+=`<div class="grp"><div class="sec-h">${title}</div>`;
+    if(g.items.length)h+=`<div class="card">${g.items.map(altRow).join('')}</div>`;
+    else if(!ideas.length)h+=`<p class="small muted">ما فيه بدائل لها للحين. اكتب وحدة فوق، وبعدين اضغطها واربطها بـ«${esc(g.h.name)}».</p>`;
+    if(ideas.length)h+=`<p class="small muted" style="margin:10px 0 8px">${g.items.length?'أفكار ثانية':'أفكار تبدأ فيها'}، اضغط وتنضاف:</p><div class="chips sm">${ideas.map(i=>`<button class="idea" data-idea="${esc(i[0])}" data-m="${i[1]}" data-link="${g.h?g.h.id:''}">+ ${esc(i[0])}</button>`).join('')}</div>`;
+    h+='</div>'}
+  v.innerHTML=h;const inp=$('#altIn');inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(inp.value.trim())addAlt(inp.value,null,null)}})}
+// اقتراح
+let pk={habit:null,max:null,cur:null,seen:[]};
+function pickCands(){return st.alts.filter(a=>(pk.max==null||a.mins==null||a.mins<=pk.max)&&(!pk.habit||a.link===pk.habit||!a.link))}
+function pickNext(){const c=pickCands();if(!c.length){pk.cur=null;return}
+  let pool=c.filter(a=>!pk.seen.includes(a.id));if(!pool.length){pk.seen=pk.cur?[pk.cur]:[];pool=c.filter(a=>a.id!==pk.cur);if(!pool.length)pool=c}
+  const sc=a=>{const s=altStats(a.id);return (pk.habit&&a.link===pk.habit?0:1)*1e4-(s.last?diff(s.last,today()):999)+Math.random()*3};
+  pool.sort((x,y)=>sc(x)-sc(y));pk.cur=pool[0].id;pk.seen.push(pk.cur)}
+function openPick(habitId){pk={habit:habitId&&H(habitId)?habitId:null,max:null,cur:null,seen:[]};pickNext();drawPick();openSheet($('#shPick'))}
+function drawPick(){const el=$('#shPick'),hs=st.habits.filter(h=>!h.stopDay&&(h.kind==='quit'||st.alts.some(a=>a.link===h.id)));
+  let h=`<label class="lbl" style="margin-top:4px">كم عندك وقت؟</label><div class="chips sm"><button data-pm="" aria-pressed="${pk.max==null}">أي وقت</button>${MINS.slice(0,3).map(m=>`<button data-pm="${m[0]}" aria-pressed="${pk.max===m[0]}">${m[1]}</button>`).join('')}</div>`;
+  if(hs.length)h+=`<label class="lbl">بدل وش؟</label><div class="chips sm"><button data-ph="" aria-pressed="${!pk.habit}">أي شي</button>${hs.map(x=>`<button data-ph="${x.id}" aria-pressed="${pk.habit===x.id}">${esc(x.name)}</button>`).join('')}</div>`;
+  const a=st.alts.find(x=>x.id===pk.cur);
+  if(a){const s=altStats(a.id);h+=`<div class="pick"><b>${esc(a.text)}</b><small>${[minsTxt(a.mins),a.link&&H(a.link)?'بدل '+esc(H(a.link).name):'',s.last?'آخر مرة '+(s.last===today()?'اليوم':days(diff(s.last,today()))+' قبل'):'ما جربتها للحين'].filter(Boolean).join('، ')}</small></div>
+    <div style="display:grid;gap:10px"><button class="pri" id="pkDo">بسوّيها</button><button class="sec" id="pkNext">غيرها</button></div>`}
+  else h+=`<div class="pick"><b>ما فيه بديل يناسب</b><small>${st.alts.length?'غيّر الوقت أو العادة، أو أضف بديل جديد.':'قائمة البدائل فاضية.'}</small></div><button class="sec" id="pkAdd">${st.alts.length?'أضف بديل':'افتح البدائل وأضف'}</button>`;
+  $('.sh-b',el).innerHTML=h;
+  $$('[data-pm]',el).forEach(b=>b.onclick=()=>{pk.max=b.dataset.pm?+b.dataset.pm:null;pk.seen=[];pickNext();drawPick()});
+  $$('[data-ph]',el).forEach(b=>b.onclick=()=>{pk.habit=b.dataset.ph||null;pk.seen=[];pickNext();drawPick()});
+  const d=$('#pkDo');if(d)d.onclick=()=>{const id=pk.cur;closeSheet(el);logAlt(id)};
+  const n=$('#pkNext');if(n)n.onclick=()=>{pickNext();drawPick()};
+  const ad=$('#pkAdd');if(ad)ad.onclick=()=>{closeSheet(el);setTab('alts');setTimeout(()=>{const i=$('#altIn');if(i)i.focus()},350)}}
+// تعديل بديل
+function openAlt(a){if(!a)return;const el=$('#shAlt'),x={...a};const hs=st.habits.filter(h=>!h.stopDay);
+  const draw=()=>{let h=`<label class="lbl" for="aTx">النشاط</label><input class="field" id="aTx" maxlength="80" value="${esc(x.text)}">
+    <label class="lbl">ياخذ كم؟</label><div class="chips sm"><button data-am="" aria-pressed="${x.mins==null}">ما أدري</button>${MINS.map(m=>`<button data-am="${m[0]}" aria-pressed="${x.mins===m[0]}">${m[1]}</button>`).join('')}</div>`;
+    if(hs.length)h+=`<label class="lbl">بدل عادة معيّنة؟</label><div class="chips sm"><button data-al="" aria-pressed="${!x.link}">لأي وقت</button>${hs.map(q=>`<button data-al="${q.id}" aria-pressed="${x.link===q.id}">${esc(q.name)}</button>`).join('')}</div>`;
+    const s=altStats(a.id);if(s.n)h+=`<p class="small muted" style="margin-top:14px">سوّيتها ${s.n===1?'مرة':s.n===2?'مرتين':qty(s.n,'مرة')}، آخرها ${fGs.format(parse(s.last))}.</p>`;
+    h+=`<div style="margin-top:20px"><button class="pri" id="aSave">احفظ</button></div><div style="margin-top:6px"><button class="ghost danger" id="aDel">احذفها</button></div>`;
+    $('.sh-b',el).innerHTML=h;const tx=$('#aTx');tx.oninput=()=>{x.text=tx.value};
+    $$('[data-am]',el).forEach(b=>b.onclick=()=>{x.mins=b.dataset.am?+b.dataset.am:null;draw()});
+    $$('[data-al]',el).forEach(b=>b.onclick=()=>{x.link=b.dataset.al||null;draw()});
+    $('#aSave').onclick=()=>{const t=x.text.trim().slice(0,80);if(!t){toast('اكتب النشاط');return}const i=st.alts.findIndex(q=>q.id===a.id);if(i>=0)st.alts[i]={id:a.id,text:t,mins:x.mins,link:x.link};save();closeSheet(el);render();toast('انحفظت')};
+    $('#aDel').onclick=()=>confirm2($('#aDel'),'متأكد؟ اضغط مرة ثانية',()=>{const bk=JSON.stringify({alts:st.alts,altLog:st.altLog});st.alts=st.alts.filter(q=>q.id!==a.id);for(const d in st.altLog){delete st.altLog[d][a.id];if(!Object.keys(st.altLog[d]).length)delete st.altLog[d]}
+      save();closeSheet(el);render();toast('انحذفت','تراجع',()=>{const o=JSON.parse(bk);st.alts=o.alts;st.altLog=o.altLog;save();render()})})};
+  draw();openSheet(el)}
 
 // ———— الإعدادات ————
 $('#bSet').onclick=openSettings;
