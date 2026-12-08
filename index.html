@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kSonLMnllg+714TiNSVU1QI4HfrHewW0OxadhnvbcKI='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -269,7 +271,7 @@ textarea.field{min-height:84px}
 
 <script>
 'use strict';
-const VER='1.0';
+const VER='1.1';
 const KEY='tahawwul-v1';
 const LEN=90, BUILD=21, AUTO=66;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -285,7 +287,7 @@ const U={'دقيقة':['دقيقة','دقيقتين','دقائق','دقيقة'],
 'حصة':['حصة','حصتين','حصص','حصة'],'علبة':['علبة','علبتين','علب','علبة'],'ضغطة':['ضغطة','ضغطتين','ضغطات','ضغطة'],
 'يوم':['يوم','يومين','أيام','يوم'],'ركعة':['ركعة','ركعتين','ركعات','ركعة'],'كيلو':['كيلو','كيلوين','كيلوات','كيلو'],
 'ألف خطوة':['ألف خطوة','ألفين خطوة','آلاف خطوة','ألف خطوة'],'حبة':['حبة','حبتين','حبات','حبة'],'عادة':['عادة','عادتين','عادات','عادة'],'صفحة قرآن':['صفحة','صفحتين','صفحات','صفحة']};
-function qty(n,u){const f=U[u]||[u,u,u,u];if(n===0)return 'ولا '+f[0];if(!Number.isInteger(n))return N(n)+' '+f[0];
+function qty(n,u){const f=(U[u]||[u,u,u,u]).map(esc);if(n===0)return 'ولا '+f[0];if(!Number.isInteger(n))return N(n)+' '+f[0];
   if(n===1)return N(1)+' '+f[0];if(n===2)return f[1];if(n<=10)return N(n)+' '+f[2];return N(n)+' '+f[3]}
 function days(n){return n===1?'يوم':n===2?'يومين':qty(n,'يوم')}
 const pct=x=>x==null?'—':N(Math.round(x*100))+'٪';
@@ -306,7 +308,31 @@ const hij=s=>{try{return fH?fH.format(parse(s)):''}catch(e){return ''}};
 
 // ———— الحالة ————
 function blank(){return{v:1,prog:null,habits:[],log:{},notes:{},checks:{},seen:{},history:[],settings:{theme:'auto',remind:'21:00'},flags:{}}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v)return Object.assign(blank(),s)}catch(e){}return blank()}
+// تنظيف أي بيانات قبل استخدامها (من الجهاز أو من ملف نسخة): أنواع وقيم معروفة بس
+const isD=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
+const num=(x,d)=>typeof x==='number'&&isFinite(x)?x:d;
+const str=(x,m)=>typeof x==='string'?x.slice(0,m):'';
+function clean(o){const b=blank();if(!o||typeof o!=='object')return b;
+  if(o.prog&&isD(o.prog.start))b.prog={start:o.prog.start,cycle:Math.max(1,Math.floor(num(o.prog.cycle,1)))};
+  const ids=new Set();
+  for(const h of Array.isArray(o.habits)?o.habits.slice(0,40):[]){if(!h||typeof h!=='object')continue;
+    const id=str(h.id,40).replace(/[^a-z0-9]/gi,'');if(!id||ids.has(id))continue;ids.add(id);
+    const x={id,name:str(h.name,40)||'عادة',kind:h.kind==='quit'?'quit':'build',meas:h.meas==='check'?'check':'count',
+      startDay:Math.min(LEN,Math.max(1,Math.floor(num(h.startDay,1))))};
+    const re=Math.floor(num(h.rampEnd,BUILD));x.rampEnd=Math.min(LEN,Math.max(x.startDay,re));
+    if(h.stopDay!=null)x.stopDay=Math.min(LEN+1,Math.max(1,Math.floor(num(h.stopDay,1))));
+    if(x.meas==='count'){x.unit=str(h.unit,20)||'مرة';x.from=Math.max(0,num(h.from,0));x.to=Math.max(0,num(h.to,0));const sp=num(h.step,0);if(sp>0)x.step=sp}
+    if(isD(h.created))x.created=h.created;b.habits.push(x)}
+  if(o.log&&typeof o.log==='object')for(const d in o.log){if(!isD(d)||!o.log[d]||typeof o.log[d]!=='object')continue;const e={};
+    for(const id in o.log[d])if(ids.has(id)){const v=o.log[d][id];if(typeof v==='number'&&isFinite(v)&&v>=0)e[id]=v}if(Object.keys(e).length)b.log[d]=e}
+  if(o.notes&&typeof o.notes==='object')for(const d in o.notes)if(isD(d)&&typeof o.notes[d]==='string')b.notes[d]=o.notes[d].slice(0,2000);
+  for(const k of ['r21','r66'])if(o.checks&&o.checks[k]&&typeof o.checks[k]==='object'){const r={};for(const id in o.checks[k])if(ids.has(id)&&['keep','stop','auto','near','effort'].includes(o.checks[k][id]))r[id]=o.checks[k][id];b.checks[k]=r}
+  if(o.seen&&typeof o.seen==='object')for(const k in o.seen)if(/^\d{1,2}$/.test(k))b.seen[k]=1;
+  if(Array.isArray(o.history))b.history=o.history.slice(0,50).filter(c=>c&&isD(c.start)).map(c=>({start:c.start,cycle:Math.floor(num(c.cycle,1)),full:Math.floor(num(c.full,0))}));
+  const se=o.settings||{};b.settings.theme=['auto','light','dark'].includes(se.theme)?se.theme:'auto';b.settings.remind=/^\d{2}:\d{2}$/.test(se.remind)?se.remind:'21:00';
+  const f=o.flags||{};b.flags={icsOffer:!!f.icsOffer,icsDone:!!f.icsDone};if(typeof f.lastBk==='number')b.flags.lastBk=f.lastBk;
+  return b}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v)return clean(s)}catch(e){}return blank()}
 let st=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast('ما قدرت أحفظ على الجهاز')}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -679,10 +705,10 @@ function openSettings(){const el=$('#shSet'),t=st.settings.theme;let h=`<label c
   const ss=$('#sStart');if(ss)ss.onchange=()=>{if(ss.value){st.prog.start=ss.value;save();sel=null;render();toast('تغيّرت البداية')}};
   $('#sSave').onclick=async()=>{const ok=await shareFile(JSON.stringify(st),'tahawwul-'+today()+'.json','application/json','نسخة تحوّل','انحفظت النسخة');if(ok){st.flags.lastBk=Date.now();save();$('#sLast').textContent='آخر نسخة: '+fGy.format(new Date())}};
   $('#sLoad').onclick=()=>$('#bkFile').click();
-  $('#sReset').onclick=()=>confirm2($('#sReset'),'يمسح كل شي. اضغط مرة ثانية',()=>{const bk=JSON.stringify(st);st=blank();save();closeSheet(el);sel=null;tab='today';render();toast('انمسح كل شي','تراجع',()=>{st=JSON.parse(bk);save();$('#wiz').hidden=true;render()})});
+  $('#sReset').onclick=()=>confirm2($('#sReset'),'يمسح كل شي. اضغط مرة ثانية',()=>{const bk=JSON.stringify(st);st=blank();save();closeSheet(el);sel=null;tab='today';render();toast('انمسح كل شي','تراجع',()=>{st=clean(JSON.parse(bk));save();$('#wiz').hidden=true;render()})});
   openSheet(el)}
-$('#bkFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!o.v||!Array.isArray(o.habits))throw 0;
-  const bk=JSON.stringify(st);st=Object.assign(blank(),o);save();closeSheet($('#shSet'));$('#wiz').hidden=!!st.prog;sel=null;render();toast('رجعت بياناتك','تراجع',()=>{st=JSON.parse(bk);save();render()})}catch(x){toast('الملف هذا مو نسخة من تحوّل')}});
+$('#bkFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!o.v||!Array.isArray(o.habits)||f.size>5e6)throw 0;
+  const bk=JSON.stringify(st);st=clean(o);save();closeSheet($('#shSet'));$('#wiz').hidden=!!st.prog;sel=null;render();toast('رجعت بياناتك','تراجع',()=>{st=clean(JSON.parse(bk));save();render()})}catch(x){toast('الملف هذا مو نسخة من تحوّل')}});
 
 // ———— البداية ————
 let lastDay=today();
