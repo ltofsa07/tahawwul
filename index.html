@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kUYUsxP5ZIoPGCi98/t5Qlp/yNFLU8BvaFBFb31r/Bw='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bMjM5vEGMIvmyAnbUyWOC/BYC+1+4hkojN71+YTnIxQ='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -267,6 +267,17 @@ textarea.field{min-height:84px}
 .mgrid{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-top:4px}
 .mgrid i{aspect-ratio:1;border-radius:50%;background:var(--line)}
 .mgrid i.d{background:var(--ink)}.mgrid i.p{background:var(--mute)}.mgrid i.x{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}.mgrid i.f{opacity:.4}
+.ptimes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.ptimes div{background:var(--bg2);border-radius:14px;padding:10px 8px;text-align:center}
+.ptimes div.nx{box-shadow:inset 0 0 0 2px var(--ink)}
+.ptimes b{display:block;font:700 18px/1.3 var(--fu)}.ptimes span{font-size:12px;color:var(--mute)}
+.citylist{display:grid;gap:2px;margin-top:8px}
+.citylist button{display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line);font:500 16px/1.4 var(--fu);text-align:start}
+.citylist button[aria-pressed=true]{font-weight:700}
+.citylist button[aria-pressed=true]::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.nextp{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--mute)}
+.nextp svg{width:16px;height:16px}.nextp b{color:var(--ink)}
+select.field{appearance:none;-webkit-appearance:none}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#cel .ring,#cel .ck{stroke-dashoffset:0}}
 .chips.sm{gap:6px}.chips.sm button{padding:8px 13px;font-size:14px}
@@ -285,10 +296,11 @@ textarea.field{min-height:84px}
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7.5 4L4 7.5 7.5 11M4 7.5h13M16.5 13l3.5 3.5-3.5 3.5M20 16.5H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs></svg>
 
-<header class="hdr"><p class="date" id="hDate"></p><button class="ib" id="bSet" aria-label="الإعدادات"><svg><use href="#i-gear"/></svg></button></header>
+<header class="hdr"><p class="date" id="hDate"></p><div style="display:flex;gap:8px"><button class="ib" id="bCity" aria-label="المدينة وأوقات الصلاة"><svg><use href="#i-pin"/></svg></button><button class="ib" id="bSet" aria-label="الإعدادات"><svg><use href="#i-gear"/></svg></button></div></header>
 
 <main id="main">
   <section id="vToday" class="view"></section>
@@ -322,6 +334,7 @@ textarea.field{min-height:84px}
 <div class="sheet" id="shUrge"><div class="grab"></div><div class="sh-h"><h3>جتك الرغبة</h3><button class="done" data-close>صغّره</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shWeek"><div class="grab"></div><div class="sh-h"><h3>وقفة الأسبوع</h3><button class="done" data-close>لاحقاً</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shPause"><div class="grab"></div><div class="sh-h"><h3>إيقاف مؤقت</h3><button class="done" data-close>إلغاء</button></div><div class="sh-b"></div></div>
+<div class="sheet" id="shCity"><div class="grab"></div><div class="sh-h"><h3>مدينتك وأوقات الصلاة</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shSet"><div class="grab"></div><div class="sh-h"><h3>الإعدادات</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
 
 <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
@@ -330,7 +343,7 @@ textarea.field{min-height:84px}
 
 <script>
 'use strict';
-const VER='1.3';
+const VER='1.4';
 const KEY='tahawwul-v1';
 const LEN=90, BUILD=21, AUTO=66;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -374,6 +387,36 @@ const str=(x,m)=>typeof x==='string'?x.slice(0,m):'';
 const ANCH=[['any','أي وقت'],['fajr','بعد الفجر'],['morning','الصبح'],['dhuhr','بعد الظهر'],['asr','بعد العصر'],['maghrib','بعد المغرب'],['isha','بعد العشاء'],['night','قبل النوم']];
 const WHY=[['bored','ملل'],['tired','تعب'],['stress','ضغط'],['people','ناس'],['habit','وقت متعود عليه'],['other','غيره']];
 const PWHY=[['travel','سفر'],['sick','مرض'],['ramadan','رمضان'],['other','غيره']];
+// ———— المدن وأوقات الصلاة (تقويم أم القرى: الفجر ١٨٫٥°، العشاء بعد المغرب بـ٩٠ دقيقة و١٢٠ في رمضان، العصر بالمثل) ————
+const CITIES=[['riyadh','الرياض',24.7136,46.6753],['jeddah','جدة',21.4858,39.1925],['makkah','مكة المكرمة',21.3891,39.8579],['madinah','المدينة المنورة',24.5247,39.5692],
+ ['dammam','الدمام',26.4207,50.0888],['khobar','الخبر',26.2172,50.1971],['dhahran','الظهران',26.2361,50.0393],['ahsa','الأحساء',25.3833,49.5864],['qatif','القطيف',26.5196,50.0115],
+ ['jubail','الجبيل',27.0174,49.6225],['taif','الطائف',21.2703,40.4158],['tabuk','تبوك',28.3835,36.5662],['buraidah','بريدة',26.3260,43.9750],['unaizah','عنيزة',26.0843,43.9935],
+ ['rass','الرس',25.8694,43.4973],['hail','حائل',27.5114,41.7208],['abha','أبها',18.2164,42.5053],['khamis','خميس مشيط',18.3000,42.7333],['jazan','جازان',16.8892,42.5511],
+ ['najran','نجران',17.4924,44.1277],['baha','الباحة',20.0129,41.4677],['bisha','بيشة',19.9900,42.6000],['sakaka','سكاكا',29.9697,40.2064],['arar','عرعر',30.9753,41.0381],
+ ['qurayyat','القريات',31.3317,37.3428],['yanbu','ينبع',24.0895,38.0618],['rabigh','رابغ',22.7986,39.0349],['ula','العلا',26.6085,37.9232],['qunfudhah','القنفذة',19.1264,41.0789],
+ ['kharj','الخرج',24.1556,47.3120],['majmaah','المجمعة',25.9044,45.3450],['zulfi','الزلفي',26.2994,44.8155],['dawadmi','الدوادمي',24.5077,44.3924],
+ ['dawasir','وادي الدواسر',20.4607,44.8134],['hafar','حفر الباطن',28.4328,45.9708]];
+const city=()=>CITIES.find(c=>c[0]===(st&&st.settings&&st.settings.city))||null;
+const PR=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+function isRamadan(date){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).format(parse(date)).replace(/\D/g,'')==='9'}catch(e){return false}}
+function prayerTimes(date,c){c=c||city();if(!c)return null;const [y,m,d]=date.split('-').map(Number),lat=c[2],lng=c[3],tz=3;
+  const rd=x=>x*Math.PI/180,dg=x=>x*180/Math.PI,fx=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
+  const sn=x=>Math.sin(rd(x)),cs=x=>Math.cos(rd(x)),tn=x=>Math.tan(rd(x));
+  let Y=y,M=m;if(M<=2){Y--;M+=12}const A=Math.floor(Y/100),B=2-A+Math.floor(A/4);const jd=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+d+B-1524.5-lng/(15*24);
+  const sun=j=>{const D=j-2451545,g=fx(357.529+.98560028*D,360),q=fx(280.459+.98564736*D,360),L=fx(q+1.915*sn(g)+.02*sn(2*g),360),e=23.439-.00000036*D;
+    const RA=fx(dg(Math.atan2(cs(e)*sn(L),cs(L)))/15,24);return{decl:dg(Math.asin(sn(e)*sn(L))),eqt:q/15-RA}};
+  const mid=t=>fx(12-sun(jd+t).eqt,24);
+  const ang=(a,t,ccw)=>{const dc=sun(jd+t).decl,n=mid(t),T=dg(Math.acos((-sn(a)-sn(dc)*sn(lat))/(cs(dc)*cs(lat))))/15;return n+(ccw?-T:T)};
+  const asr=t=>{const dc=sun(jd+t).decl;return ang(-dg(Math.atan(1/(1+tn(Math.abs(lat-dc))))),t)};
+  let T={fajr:5,sunrise:6,dhuhr:12,asr:13,maghrib:18};
+  for(let i=0;i<2;i++){const p=k=>T[k]/24;T={fajr:ang(18.5,p('fajr'),1),sunrise:ang(.833,p('sunrise'),1),dhuhr:mid(p('dhuhr')),asr:asr(p('asr')),maghrib:ang(.833,p('maghrib'))}}
+  const adj=lng/15-tz,o={};for(const k in T)o[k]=T[k]-adj;o.isha=o.maghrib+(isRamadan(date)?2:1.5);return o}
+const tMin=h=>Math.round(h*60);
+function fmtT(h){const m=tMin(h),hh=Math.floor(m/60)%24,mm=m%60;return String(hh%12||12).replace(/\d/g,x=>AD[x])+':'+String(mm).padStart(2,'0').replace(/\d/g,x=>AD[x])+' '+(hh<12?'ص':'م')}
+function nextPrayer(){const c=city();if(!c)return null;const n=now(),td=today(),cur=n.getHours()*60+n.getMinutes(),t=prayerTimes(td,c);
+  for(const k of ['fajr','dhuhr','asr','maghrib','isha'])if(tMin(t[k])>cur)return{k,name:PR.find(p=>p[0]===k)[1],t:t[k],tomorrow:false};
+  const t2=prayerTimes(addD(td,1),c);return{k:'fajr',name:'الفجر',t:t2.fajr,tomorrow:true}}
+const ANCH_P={fajr:'fajr',dhuhr:'dhuhr',asr:'asr',maghrib:'maghrib',isha:'isha'};
 function clean(o){const b=blank();if(!o||typeof o!=='object')return b;
   if(o.prog&&isD(o.prog.start))b.prog={start:o.prog.start,cycle:Math.max(1,Math.floor(num(o.prog.cycle,1)))};
   const ids=new Set();
@@ -406,7 +449,7 @@ function clean(o){const b=blank();if(!o||typeof o!=='object')return b;
   if(o.weekly&&typeof o.weekly==='object')for(const d in o.weekly)if(isD(d)&&o.weekly[d]&&typeof o.weekly[d]==='object')b.weekly[d]={note:str(o.weekly[d].note,200)};
   for(const q of Array.isArray(o.pauses)?o.pauses.slice(0,30):[]){if(!q||!isD(q.from))continue;const to=isD(q.to)&&q.to>=q.from?q.to:null;
     b.pauses.push({from:q.from,to,why:PWHY.some(w=>w[0]===q.why)?q.why:'other'})}
-  const se=o.settings||{};b.settings.theme=['auto','light','dark'].includes(se.theme)?se.theme:'auto';b.settings.remind=/^\d{2}:\d{2}$/.test(se.remind)?se.remind:'21:00';
+  const se=o.settings||{};b.settings.theme=['auto','light','dark'].includes(se.theme)?se.theme:'auto';b.settings.remind=/^\d{2}:\d{2}$/.test(se.remind)?se.remind:'21:00';if(CITIES.some(c=>c[0]===se.city))b.settings.city=se.city;
   const f=o.flags||{};b.flags={icsOffer:!!f.icsOffer,icsDone:!!f.icsDone};if(typeof f.lastBk==='number')b.flags.lastBk=f.lastBk;
   return b}
 // لو صار أي خطأ وقت القراءة، ننسخ البيانات الخام لمفتاح احتياطي قبل ما نبدأ من جديد، عشان ما تضيع
@@ -460,7 +503,7 @@ function goalText(h,d){const t=target(h,d);
 const ANCH_G={fajr:0,morning:0,dhuhr:1,asr:2,maghrib:3,isha:3,night:3,any:4};
 const GRP=['الصبح','الظهر','العصر','الليل','أي وقت'];
 const anchLabel=a=>(ANCH.find(x=>x[0]===a)||ANCH[0])[1];
-function whenText(h){const p=[];if(h.anchor&&h.anchor!=='any')p.push(anchLabel(h.anchor));if(h.where)p.push(esc(h.where));return p.join('، ')}
+function whenText(h){const p=[];if(h.anchor&&h.anchor!=='any'){let l=anchLabel(h.anchor);const pk=ANCH_P[h.anchor];if(pk&&city()){const t=prayerTimes(today());l+=' ('+fmtT(t[pk])+')'}p.push(l)}if(h.where)p.push(esc(h.where));return p.join('، ')}
 function miniOf(h){if(h.kind!=='build')return null;if(h.meas==='check')return h.miniTxt?{v:.5,txt:esc(h.miniTxt)}:null;if(h.mini>0)return{v:h.mini,txt:qty(h.mini,h.unit)};return null}
 function savings(h){if(h.kind!=='quit'||(!h.price&&!h.minsPer)||!st.prog)return{sar:0,min:0};let u=0;const e=Math.min(dayN(today()),LEN);
   for(let d=h.startDay;d<=e;d++){if(!active(h,d))continue;const v=getV(h,dateOf(d));if(v==null)continue;u+=h.meas==='check'?(v>=1?1:0):Math.max(0,h.from-v)}
@@ -532,6 +575,8 @@ function renderToday(){const v=$('#vToday'),td=today(),date=sel||td,isT=date===t
     :(d===LEN?'آخر يوم في الرحلة':d<AUTO?`عاداتك على هدفها الكامل. ثبّتها، باقي ${days(LEN-d)}`:`المرحلة الأخيرة. باقي ${days(LEN-d)} وتخلص الرحلة`);
   h+=`<div class="hero"><div class="dnum">${N(d)}<small>من ${N(LEN)} يوم</small></div><div><h1>${ph==='b'?'مرحلة التغيير':'مرحلة المتابعة'}</h1><p>${sub}</p></div></div>
   ${stairs(d)}<div class="stl"><span>التغيير، ${N(BUILD)} درجة</span><span>المتابعة لين ${N(LEN)}</span></div>`;
+  if(isT){const np=nextPrayer();if(np)h+=`<button class="nextp" data-act="city"><svg><use href="#i-pin"/></svg><span>الصلاة الجاية: <b>${np.name}${np.tomorrow?' بكرة':''} ${fmtT(np.t)}</b>، ${city()[1]}</span></button>`;
+    else if(st.habits.some(x=>ANCH_P[x.anchor]))h+=`<button class="nextp" data-act="city"><svg><use href="#i-pin"/></svg><span>اختر مدينتك عشان تطلع أوقات الصلاة</span></button>`}
   if(info.n){h+=`<div class="today-score">${info.pct===1?'<span class="full-day">يوم كامل</span>':''}<span>${info.done?`<b>${N(info.done)}</b> من ${N(info.n)}`:(info.n===1?'عادة وحدة':qty(info.n,'عادة'))} ${isT?'اليوم':'في هذا اليوم'}</span></div>`}
   if(isT){const sv=savingsAll();if(sv.sar>=1||sv.min>=1)h+=`<p class="save-line">وفّرت لين الحين <b>${saveText(sv)}</b></p>`}
   if(isT)h+=banners(d);
@@ -540,7 +585,8 @@ function renderToday(){const v=$('#vToday'),td=today(),date=sel||td,isT=date===t
   h+='<div class="sec-h">'+(isT?'عادات اليوم':'عادات يوم '+N(d))+'</div>';
   if(!hs.length)h+='<p class="muted small">ما فيه عادات في هذا اليوم.</p>';
   else if(used<=1)h+='<div class="list">'+hs.map(x=>habCard(x,date,d)).join('')+'</div>';
-  else gs.forEach((g,i)=>{if(g.length)h+=`<div class="grp-h">${GRP[i]}</div><div class="list">${g.map(x=>habCard(x,date,d)).join('')}</div>`});
+  else{const pt=city()?prayerTimes(date):null,GK=['fajr','dhuhr','asr','maghrib',null];
+    gs.forEach((g,i)=>{if(g.length)h+=`<div class="grp-h">${GRP[i]}${pt&&GK[i]?'، '+fmtT(pt[GK[i]]):''}</div><div class="list">${g.map(x=>habCard(x,date,d)).join('')}</div>`})}
   if(isT&&hs.some(x=>x.kind==='quit'))h+=`<button class="ghost" data-act="urge" style="margin-top:6px">جتك الرغبة؟ اضغط هنا</button>`;
   const soon=st.habits.filter(x=>!x.stopDay&&x.startDay>d).sort((a,b)=>a.startDay-b.startDay);
   if(soon.length&&isT){h+='<div class="sec-h">جاية بالتدريج</div><div class="card" style="padding:4px 16px">';
@@ -626,6 +672,7 @@ document.addEventListener('click',e=>{
   else if(k==='unpause'){st.pauses=(st.pauses||[]).filter(p=>!(p.from>today()&&!p.to));save();render();toast('انلغى الإيقاف')}
   else if(k==='resume')resumePause();
   else if(k==='share')shareCard();
+  else if(k==='city')openCity();
   else if(k==='altAdd'){const i=$('#altIn');if(i&&i.value.trim())addAlt(i.value,null,null);else if(i)i.focus()}
 });
 function quick(id){const x=H(id),date=sel||today(),d=dayN(date),s=status(x,date),prev=getV(x,date),before=dayInfo(date).pct;
@@ -804,6 +851,7 @@ function drawWiz(){const S=wz.step,b=$('#wzBody'),f=$('#wzFoot');$('#wzSteps').i
   else if(S===3){const t=today();h=`<h2>متى تبدأ؟</h2><div class="segc"><button data-start="today" aria-pressed="${wz.start==='today'}">اليوم</button><button data-start="tomorrow" aria-pressed="${wz.start==='tomorrow'}">بكرة</button><button data-start="date" aria-pressed="${wz.start==='date'}">يوم ثاني</button></div>`;
     if(wz.start==='date')h+=`<div class="set-row"><span>تاريخ البداية</span><input type="date" id="wDate" value="${wz.date}" min="${t}"></div>`;
     const sd=wizStart();h+=`<p class="small muted" style="margin-top:10px">تبدأ ${fGy.format(parse(sd))}، ${hij(sd)}، وتخلص الـ٢١ يوم ${fGs.format(parse(addD(sd,BUILD-1)))}، والرحلة كلها ${fGy.format(parse(addD(sd,LEN-1)))}.</p>
+    <label class="lbl" for="wCity">مدينتك (لأوقات الصلاة، اختياري)</label><select class="field" id="wCity"><option value="">بدون</option>${CITIES.map(c=>`<option value="${c[0]}" ${st.settings.city===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select>
     <label class="lbl">وقت التذكير اليومي</label><div class="set-row" style="padding-top:0"><span class="small muted">نسوي لك ملف تقويم بتنبيه يومي في هذا الوقت</span><input type="time" id="wRem" value="${wz.remind}"></div>`;
     ft='<button class="pri" data-w="go">ابدأ الرحلة</button>'}
   b.innerHTML=h;f.innerHTML=ft;b.scrollTop=0}
@@ -823,7 +871,7 @@ $('#wiz').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)
   else if(t.dataset.every){wz.every=+t.dataset.every;drawWiz()}
   else if(t.dataset.mv){const i=+t.dataset.mv,j=i+(+t.dataset.dir);const a=wz.picked;[a[i],a[j]]=[a[j],a[i]];drawWiz()}
   else if(t.dataset.start){wz.start=t.dataset.start;drawWiz()}});
-$('#wiz').addEventListener('change',e=>{if(e.target.id==='wDate'){wz.date=e.target.value||today();drawWiz()}if(e.target.id==='wRem')wz.remind=e.target.value||'21:00'});
+$('#wiz').addEventListener('change',e=>{if(e.target.id==='wCity'){if(e.target.value)st.settings.city=e.target.value;else delete st.settings.city;save()}if(e.target.id==='wDate'){wz.date=e.target.value||today();drawWiz()}if(e.target.id==='wRem')wz.remind=e.target.value||'21:00'});
 $('#wzBack').onclick=()=>{if(wz.next&&wz.step===1&&st.prog){$('#wiz').hidden=true;return}wz.step=Math.max(0,wz.step-1);drawWiz()};
 function finishWiz(){const r=$('#wRem');if(r&&r.value)wz.remind=r.value;assignStarts();const start=wizStart();
   if(wz.next&&st.prog){st.history.push({start:st.prog.start,cycle:st.prog.cycle,habits:st.habits.map(x=>({name:x.name,pct:habitPct(x,1,LEN)})),full:countFull()})}
@@ -840,6 +888,11 @@ function icsText(){const p=st.prog,[hh,mm]=st.settings.remind.split(':'),td=toda
     'SUMMARY:تحوّل: سجّل عادات اليوم','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:سجّل عادات اليوم','TRIGGER:PT0M','END:VALARM','END:VEVENT');
   for(const [d,s] of [[BUILD,'تحوّل: آخر يوم تغيير، راجع عاداتك'],[AUTO,'تحوّل: يوم ٦٦، هل صارت عاداتك تلقائية؟'],[LEN,'تحوّل: آخر يوم في الرحلة']]){const date=dateOf(d);if(date<td)continue;
     L.push('BEGIN:VEVENT','UID:tahawwul-'+d+'-'+p.start+'@harez','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+dt(date),'DTEND;VALUE=DATE:'+dt(addD(date,1)),'SUMMARY:'+s,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+s,'TRIGGER:PT9H','END:VALARM','END:VEVENT')}
+  const c=city();if(c){const used={};for(const h of st.habits)if(!h.stopDay&&ANCH_P[h.anchor])(used[h.anchor]||(used[h.anchor]=[])).push(h);
+    const dstart=Math.max(1,dayN(td)),hm=x=>{const m=tMin(x)+15,hh=Math.floor(m/60)%24,mm=m%60;return pad(hh)+pad(mm)+'00'};let n=0;
+    for(let dn=dstart;dn<=LEN&&n<600;dn++){const date=dateOf(dn);if(date<td)continue;const pt=prayerTimes(date,c);
+      for(const a in used){const hs=used[a].filter(h=>active(h,dn));if(!hs.length)continue;const sm=anchLabel(a)+': '+hs.map(h=>h.name.replace(/[\r\n,;\\]/g,' ')).join('، ');
+        L.push('BEGIN:VEVENT','UID:tahawwul-'+a+'-'+date+'-'+p.start+'@harez','DTSTAMP:'+stamp,'DTSTART:'+dt(date)+'T'+hm(pt[ANCH_P[a]]),'DURATION:PT5M','SUMMARY:'+sm,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sm,'TRIGGER:PT0M','END:VALARM','END:VEVENT');n++}}}
   L.push('END:VCALENDAR');return L.join('\r\n')}
 async function shareFile(txt,name,type,title,hint){try{const f=new File([txt],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return true}}catch(e){if(e&&e.name==='AbortError')return false}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);if(hint)toast(hint);return true}catch(e){toast('ما قدرت أطلع الملف');return false}}
@@ -1030,11 +1083,27 @@ async function shareCard(){const td=today(),d=Math.max(1,Math.min(dayN(td),LEN))
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){toast('ما قدرت أسوي الصورة');return}
   await shareFile(blob,'tahawwul-'+td+'.png','image/png','تقدمي في تحوّل','انحفظت الصورة')}
 
+// ———— المدينة ————
+$('#bCity').onclick=()=>openCity();
+function openCity(){const el=$('#shCity');let q='';
+  const draw=()=>{const c=city(),td=today();let h='';
+    if(c){const t=prayerTimes(td,c),np=nextPrayer();h+=`<p class="muted small">${c[1]}، اليوم ${fGs.format(parse(td))}${isRamadan(td)?'، رمضان: العشاء بعد المغرب بساعتين':''}</p><div class="ptimes">${PR.map(([k,n])=>`<div class="${np&&!np.tomorrow&&np.k===k?'nx':''}"><span>${n}</span><b>${fmtT(t[k])}</b></div>`).join('')}</div>
+      <p class="small muted" style="margin-top:10px">محسوبة بطريقة تقويم أم القرى على الجهاز نفسه، بدون نت وبدون ما نعرف موقعك. ممكن تختلف دقيقة أو دقيقتين عن أذان مسجدكم.</p>`}
+    else h+=`<p style="font-size:15px;line-height:1.7">اختر مدينتك، وتطلع أوقات الصلاة جنب العادات المربوطة فيها، وتنضاف تذكيرات «بعد الصلاة» لملف التقويم. ما نستخدم موقعك، بس المدينة اللي تختارها.</p>`;
+    h+=`<label class="lbl" for="cQ">${c?'غيّر المدينة':'المدينة'}</label><input class="field" id="cQ" placeholder="ابحث…" value="${esc(q)}">
+      <div class="citylist">${CITIES.filter(x=>!q||x[1].includes(q)).map(x=>`<button data-city="${x[0]}" aria-pressed="${!!c&&c[0]===x[0]}">${x[1]}</button>`).join('')||'<p class="small muted" style="padding:12px 4px">ما لقيت مدينة بهالاسم. اختر أقرب مدينة لك.</p>'}</div>
+      ${c?'<div style="margin-top:12px"><button class="ghost" id="cClr">بدون مدينة</button></div>':''}`;
+    $('.sh-b',el).innerHTML=h;const qi=$('#cQ');qi.oninput=()=>{q=qi.value.trim();const pos=qi.selectionStart;draw();const n=$('#cQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+    $$('[data-city]',el).forEach(b=>b.onclick=()=>{st.settings.city=b.dataset.city;save();q='';draw();render();$('.sh-b',el).scrollTop=0;toast('تمام، '+city()[1]+'. إذا أضفت التذكير لتقويمك من قبل، أضفه مرة ثانية عشان تنضاف أوقات الصلاة')});
+    const cl=$('#cClr');if(cl)cl.onclick=()=>{delete st.settings.city;save();draw();render()}};
+  draw();openSheet(el)}
+
 // ———— الإعدادات ————
 $('#bSet').onclick=openSettings;
 function openSettings(){const el=$('#shSet'),t=st.settings.theme;let h=`<label class="lbl" style="margin-top:6px">المظهر</label><div class="segc" id="sTheme">${[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(([k,l])=>`<button data-th="${k}" aria-pressed="${t===k}">${l}</button>`).join('')}</div>`;
   if(st.prog){h+=`<div class="sec-h">التذكير</div><div class="set-row"><span>الوقت</span><input type="time" id="sRem" value="${st.settings.remind}"></div><button class="sec" id="sIcs">أضف التذكير لتقويمي</button>
-    <p class="small muted" style="margin-top:8px">التطبيق ما يقدر يرسل تنبيه لحاله بدون خادم، فنستخدم تقويم الآيفون. إذا غيّرت الوقت، احذف التذكير القديم من التقويم وأضف الجديد.</p>
+    <button class="sec" data-act="city" style="margin-top:8px">${city()?'المدينة: '+city()[1]:'اختر مدينتك لأوقات الصلاة'}</button>
+    <p class="small muted" style="margin-top:8px">${city()?'ملف التقويم فيه بعد تذكير بعد كل صلاة بربع ساعة للعادات المربوطة فيها. ':''}التطبيق ما يقدر يرسل تنبيه لحاله بدون خادم، فنستخدم تقويم الآيفون. إذا غيّرت الوقت، احذف التذكير القديم من التقويم وأضف الجديد.</p>
     <div class="sec-h">الرحلة</div><button class="sec" data-act="${curPause()?'resume':'pause'}" style="margin-bottom:6px">${curPause()?'كمّل الرحلة':'أوقف الرحلة مؤقتاً'}</button><div class="set-row"><span>بدأت</span><input type="date" id="sStart" value="${st.prog.start}"></div><p class="small muted">تغيير البداية يحرّك أرقام الأيام كلها.</p>`}
   h+=`<div class="sec-h">بياناتك</div><p class="small muted">كل شي محفوظ في جوالك بس. لو حذفت التطبيق من الشاشة الرئيسية تنحذف بياناته، فخذ نسخة في «الملفات».</p><p class="small muted" id="sLast" style="margin-top:4px">${st.flags.lastBk?'آخر نسخة: '+fGy.format(new Date(st.flags.lastBk)):'ما أخذت نسخة للحين.'}</p>
    <div class="row2" style="margin-top:10px"><button class="sec" id="sSave">احفظ نسخة</button><button class="sec" id="sLoad">استرجع</button></div>`;
