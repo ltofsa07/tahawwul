@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ThiIW9mBNhyTZBYzl9+3IuNGmsRpqXoldPIVzSHz4EY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; media-src blob:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ma4/D4ZD/kPEm1633JT9vfrav7i/nBh5AvM4zeFEY5c='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; media-src blob:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
@@ -311,6 +311,37 @@ textarea.field{min-height:84px}
 .stat .sb{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
 .stat .sb i{display:block;height:100%;background:var(--ink);border-radius:4px}
 .stat{background:var(--bg2);border-radius:var(--r-m);padding:14px 16px}
+button.stat{display:block;width:100%;text-align:right;font:inherit;color:inherit;border:0}
+button.stat.tap{position:relative}button.stat.tap::after{content:'‹';position:absolute;left:14px;top:12px;font:700 18px/1 var(--fu);color:var(--mute)}
+.tries{padding:4px 16px 16px}
+.tr{padding:14px 0;border-bottom:1px solid var(--line)}.tr:last-of-type{border-bottom:0}
+.trh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.trh b{font:700 15px/1.4 var(--fu)}.trh b em{font-style:normal;font-weight:500;font-size:12px;color:var(--mute);margin-right:6px}.trh span{font:700 15px/1.4 var(--fu);color:var(--acc)}
+.trb{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.trb i{display:block;height:100%;background:var(--mute);border-radius:3px;margin-left:auto;margin-right:0}
+.tr.cur .trb i{background:var(--acc)}.tr.cur .trh b{color:var(--acc)}.tr.ok .trb i{background:var(--ink)}
+.trd{font-size:13px;line-height:1.7;color:var(--mute);margin-top:6px}
+.trn{font-size:14px;line-height:1.8;margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg2)}
+.tr textarea.field{margin-top:10px;min-height:70px}
+.sec.sm{height:38px;font-size:14px;margin-top:8px}
+.rst textarea.field{margin-top:8px;min-height:64px;background:var(--card)}
+.scs{margin:14px 0 0;padding:0 26px 0 0;display:grid;gap:10px;font-size:15px;line-height:1.8;list-style:arabic-indic}.scs .en{display:inline-block;font-size:12px;color:var(--mute);unicode-bidi:isolate;padding:0 4px;background:var(--bg2);border-radius:5px}.scs code{font:700 15px/1 ui-monospace,monospace;background:var(--bg2);padding:2px 8px;border-radius:6px}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--acc);font-weight:700;text-decoration:underline}
+#arRm:disabled{opacity:.45}
+.fullbk{margin-top:14px;padding:14px 16px;border-radius:var(--r-m);background:var(--bg2)}.fullbk b{display:block;font:700 15px/1.5 var(--fu)}.fullbk p{margin:4px 0 0;line-height:1.7}.fullbk button{margin-top:10px;width:100%}
+.trbtn{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;cursor:pointer}
+.tries .trbtn:last-of-type{border-bottom:0}
+.trgo{display:block;margin-top:8px;font:700 13px/1 var(--fu);color:var(--acc)}
+.tdh{display:flex;gap:16px;align-items:center;padding:4px 0 6px}
+.tdn{min-width:84px;height:84px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--bg2);border:3px solid var(--acc)}
+.tdn b{font:700 30px/1 var(--fu)}.tdn small{font-size:11px;color:var(--mute);margin-top:4px}
+.tdh p{margin:2px 0;font-size:13px;line-height:1.7}.tdh .tdt{font:700 16px/1.5 var(--fu);color:var(--ink)}
+.tdwhy{margin-top:12px;padding:12px 14px;border-radius:var(--r-m);background:var(--bg2);border-right:3px solid var(--acc)}
+.tdwhy b{display:block;font:700 13px/1.4 var(--fu);color:var(--mute)}.tdwhy span{font-size:15px;line-height:1.7}
+.cell.fail{border:2px solid var(--acc)!important;color:var(--acc)}
+.strip i.mm{background:var(--acc);opacity:.55}
+.tdev{display:grid;gap:10px}
+.tde{display:flex;gap:12px;padding:12px 14px;border-radius:var(--r-m);background:var(--bg2)}
+.tdd{min-width:58px;font:700 14px/1.4 var(--fu)}.tdd small{display:block;font:500 11px/1.4 var(--fu);color:var(--mute)}
+.tdc{flex:1;display:grid;gap:8px}.tdc b{font:700 13px/1.4 var(--fu)}.tdc p{margin:2px 0 0;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
 .stat b{display:block;font:700 30px/1.1 var(--fd)}
 .stat span{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.4}
 .hrow{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -463,6 +494,11 @@ textarea.field{min-height:84px}
 .dlist .dd{font:700 12px/1 var(--fu);color:var(--mute);margin:18px 2px 8px}
 .dlist .dd:first-child{margin-top:4px}
 .drow{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--bg2);border-radius:14px;margin-bottom:6px}
+.rlist{display:grid;gap:8px}.rrow{padding:13px 14px;background:var(--bg2);border-radius:14px}
+.rtop{display:flex;align-items:center;gap:12px}.rn{flex:none;min-width:46px;height:46px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-content:center;text-align:center}
+.rn b{font:700 18px/1 var(--fu)}.rn small{font:500 10px/1.2 var(--fu);opacity:.8;margin-top:2px}
+.rtx{min-width:0}.rtx b{display:block;font:700 15px/1.4 var(--fu)}.rtx small{display:block;font-size:12px;line-height:1.5;color:var(--mute);margin-top:2px}
+.rdots{display:flex;gap:4px;margin-top:10px}.rdots i{flex:1;height:6px;border-radius:3px;background:var(--line)}.rdots i.on{background:var(--acc)}.rdots i.t{outline:1.5px solid var(--mute);outline-offset:1px}
 .drow .ok{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
 .drow .ok svg{width:13px;height:13px}
 .drow span{flex:1;font:500 15px/1.45 var(--fu);color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line2)}
@@ -585,6 +621,9 @@ select.field{appearance:none;-webkit-appearance:none}
 <div class="sheet" id="shAltNew"><div class="grab"></div><div class="sh-h"><h3>مهمة جديدة</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shGoalAdd"><div class="grab"></div><div class="sh-h"><h3>هدف جديد</h3><button class="done" data-close>إلغاء</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shGoals"><div class="grab"></div><div class="sh-h"><h3>أهدافي</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
+<div class="sheet" id="shTries"><div class="grab"></div><div class="sh-h"><h3>سجل محاولاتك</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
+<div class="sheet" id="shTry"><div class="grab"></div><div class="sh-h"><h3>المحاولة</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
+<div class="sheet" id="shSc"><div class="grab"></div><div class="sh-h"><h3>اختصار التذكيرات</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shConf"><div class="grab"></div><div class="sh-h"><h3>متأكد؟</h3><button class="done" data-close>إلغاء</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shDone"><div class="grab"></div><div class="sh-h"><h3>المنجزة</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shAlt"><div class="grab"></div><div class="sh-h"><h3>مهمة</h3><button class="done" data-close>إلغاء</button></div><div class="sh-b"></div></div>
@@ -597,13 +636,13 @@ select.field{appearance:none;-webkit-appearance:none}
 <div class="sheet" id="shRam"><div class="grab"></div><div class="sh-h"><h3>أوقات رمضان</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
 <div class="sheet" id="shSet"><div class="grab"></div><div class="sh-h"><h3>الإعدادات</h3><button class="done" data-close>تم</button></div><div class="sh-b"></div></div>
 
-<input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+<input type="file" id="bkFile" accept=".json,.zip,application/json,application/zip,text/plain" hidden>
 <div id="cel" aria-live="polite"><div class="in"><svg viewBox="0 0 150 150"><circle class="ring" cx="75" cy="75" r="70" transform="rotate(-90 75 75)"/><path class="ck" d="M47 77l19 19 38-41"/><circle class="dot" cx="75" cy="5" r="5"/></svg><b>يوم كامل</b><small></small></div></div>
 <div id="toast" role="status"><span></span><button hidden></button></div>
 
 <script>
 'use strict';
-const VER='1.7.1';
+const VER='1.8';
 const KEY='tahawwul-v1';
 const LEN=90, BUILD=21, AUTO=66;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -632,6 +671,8 @@ const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
 const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const now=()=>window.__NOW?new Date(window.__NOW):new Date();
 const today=()=>{const n=now();let ds=0;try{ds=st.settings.dayStart||0}catch(e){}if(ds)n.setHours(n.getHours()-ds);return iso(n)};
+// يوم التطبيق لوقت معيّن (يحترم «يومك يخلص الساعة»)
+const dayOfT=t=>{const n=new Date(t);let ds=0;try{ds=st.settings.dayStart||0}catch(e){}if(ds)n.setHours(n.getHours()-ds);return iso(n)};
 const fG=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'long'});
 const fGs=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long'});
 const fGy=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long',year:'numeric'});
@@ -684,7 +725,10 @@ function clean(o){const b=blank();if(!o||typeof o!=='object')return b;
   b.journal=(Array.isArray(o.journal)?o.journal.slice(-3000):[]).filter(j=>j&&typeof j==='object').map(j=>{const id=str(j.id,40).replace(/[^a-z0-9]/gi,'');const t=Math.floor(num(j.t,0));if(!id||t<1.5e12||t>4e12)return null;
     const md=(Array.isArray(j.media)?j.media.slice(0,12):[]).map(m=>m&&({id:str(m.id,40).replace(/[^a-z0-9]/gi,''),k:m.k==='v'?'v':'i'})).filter(m=>m&&m.id);const tx=str(j.text,5000);if(!tx.trim()&&!md.length)return null;return{id,t,text:tx,media:md}}).filter(Boolean);
   b.goals=(Array.isArray(o.goals)?o.goals.slice(0,50):[]).filter(g=>g&&typeof g==='object'&&isD(g.due)&&isD(g.from)).map(g=>{const id=str(g.id,40).replace(/[^a-z0-9]/gi,''),t=str(g.title,80).trim();return id&&t?Object.assign({id,title:t,from:g.from,due:g.due},g.done===1||g.done===0?{done:g.done}:{}):null}).filter(Boolean);
-  b.attempts=(Array.isArray(o.attempts)?o.attempts.slice(-200):[]).filter(a=>a&&isD(a.start)&&isD(a.end)).map(a=>({start:a.start,end:a.end,days:Math.max(0,Math.min(LEN,Math.floor(num(a.days,0))))}));
+  b.attempts=(Array.isArray(o.attempts)?o.attempts.slice(-200):[]).filter(a=>a&&isD(a.start)&&isD(a.end)).map(a=>{const r={start:a.start,end:a.end,days:Math.max(0,Math.min(LEN,Math.floor(num(a.days,0))))};
+    const c=Math.floor(num(a.cyc,0));if(c>=1)r.cyc=c;else if(b.prog)r.cyc=b.prog.cycle;const w=str(a.why,160).trim();if(w)r.why=w;const nt=str(a.note,600).trim();if(nt)r.note=nt;if(a.done===1)r.done=1;
+    const sn=a.snap;if(sn&&typeof sn==='object'&&Array.isArray(sn.h)&&Array.isArray(sn.d)&&sn.h.length&&sn.h.length<=40&&sn.d.length&&sn.d.length<=LEN){const hh=sn.h.map(x=>str(x,40)||'عادة');
+      if(sn.d.every(x=>typeof x==='string'&&x.length===hh.length&&/^[dpmnx]*$/.test(x)))r.snap={h:hh,d:sn.d.slice()}}return r});
   const ids=new Set();
   for(const h of Array.isArray(o.habits)?o.habits.slice(0,40):[]){if(!h||typeof h!=='object')continue;
     const id=str(h.id,40).replace(/[^a-z0-9]/gi,'');if(!id||ids.has(id))continue;ids.add(id);
@@ -998,7 +1042,10 @@ async function jPick(onFiles,accept,multi){const inp=$('#jFile');inp.accept=acce
 function jSave(){const t=($('#jTx')||{}).value||'';if(jbusy){toast('لحظة، الملفات تتجهز');return}if(!t.trim()&&!jd.media.length){toast('اكتب شي أو أضف صورة');return}
   st.journal=st.journal||[];st.journal.push({id:uid(),t:now().getTime(),text:t.slice(0,5000),media:jd.media.map(m=>({id:m.id,k:m.k}))});jd={text:'',media:[]};save();render();toast('انحفظت')}
 async function openMedia(id,k){const el=$('#shMedia');$('h3',el).textContent=k==='v'?'فيديو':'صورة';$('.sh-b',el).innerHTML='<p class="muted">لحظة…</p>';openSheet(el);
-  const u=await mUrl(id);$('.sh-b',el).innerHTML=u?`<div class="mview">${k==='v'?`<video src="${u}" controls playsinline autoplay></video>`:`<img src="${u}" alt="">`}</div>`:'<p class="muted">الملف مو موجود في هذا الجهاز.</p>'}
+  const u=await mUrl(id);$('.sh-b',el).innerHTML=u?`<div class="mview">${k==='v'?`<video src="${u}" controls playsinline autoplay></video>`:`<img src="${u}" alt="">`}</div><button class="sec" id="mSave" style="margin-top:14px">${k==='v'?'احفظ الفيديو في الصور':'احفظ الصورة في الصور'}</button><p class="small muted" style="margin-top:6px">من القائمة اللي تطلع اختر ${k==='v'?'«حفظ الفيديو»':'«حفظ الصورة»'}.</p>`:'<p class="muted">الملف مو موجود في هذا الجهاز.</p>';
+  if(!u)return;const b=await mGet(id);$('#mSave').onclick=async()=>{if(!b)return;const ty=b.type||(k==='v'?'video/mp4':'image/jpeg'),ext=/quicktime/.test(ty)?'mov':/mp4/.test(ty)?'mp4':/png/.test(ty)?'png':/heic/.test(ty)?'heic':k==='v'?'mp4':'jpg',f=new File([b],'tahawwul-'+id+'.'+ext,{type:ty});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},60000)}}
 function openJEdit(id){const e=(st.journal||[]).find(x=>x.id===id);if(!e)return;const el=$('#shJEdit'),x={text:e.text,media:e.media.map(m=>({...m}))};let busy=false;
   const draw=()=>{$('.sh-b',el).innerHTML=`<p class="small muted">${fGy.format(new Date(e.t))}، ${fT.format(new Date(e.t))}</p><textarea class="field" id="jeTx" maxlength="5000" style="min-height:160px;margin-top:10px;line-height:1.8">${esc(x.text)}</textarea>
     <div class="jpend">${x.media.map(m=>thumbHtml(m,1)).join('')}</div>${busy?'<p class="jbusy">أجهّز الملفات…</p>':''}
@@ -1116,8 +1163,18 @@ function strictScan(){if(!st.prog)return null;const td=dayN(today()),end=Math.mi
   for(let k=SF();k<=end;k++){const date=dateOf(k);if(pausedOn(date))continue;const hs=st.habits.filter(h=>active(h,k));if(!hs.length)continue;
     const ss=hs.map(h=>status(h,date));if(ss.some(x=>x==='miss'||x==='part'))return{fail:k,date};if(ss.some(x=>x==='none'))return{ask:k,date,hs:hs.filter((h,i)=>ss[i]==='none')}}
   return null}
-function restartJourney(failDate){const k=dayN(failDate),days=Math.max(0,k-1);st.attempts=st.attempts||[];st.attempts.push({start:st.prog.start,end:failDate,days});
-  const best=Math.max(...st.attempts.map(a=>a.days));
+const cycN=()=>(st.prog&&st.prog.cycle)||1;
+// لقطة كاملة للمحاولة: حالة كل عادة في كل يوم من يوم ١ لين يوم k
+// d تمام، p جزئي، m مخالفة، n ما انسجّل، x ما كانت داخلة
+function snapTry(k){k=Math.min(k,LEN);if(k<1)return null;const hs=st.habits.filter(h=>{for(let d=1;d<=k;d++)if(active(h,d))return true;return false}).slice(0,40);if(!hs.length)return null;
+  const C={done:'d',mini:'d',part:'p',miss:'m',none:'n',off:'x'},d=[];for(let i=1;i<=k;i++){const date=dateOf(i);d.push(hs.map(h=>C[status(h,date)]||'x').join(''))}
+  return{h:hs.map(h=>h.name),d}}
+// محاولات الدورة الحالية (اللي انكسرت)، والسجل الكامل يبقى في st.attempts
+const curTries=()=>(st.attempts||[]).filter(a=>!a.done&&(a.cyc||cycN())===cycN());
+function restartJourney(failDate){const k=dayN(failDate),days=Math.max(0,k-1);st.attempts=st.attempts||[];
+  const why=st.habits.filter(h=>active(h,k)).filter(h=>{const q=status(h,failDate);return q==='miss'||q==='part'}).map(h=>h.name).join('، ').slice(0,160);
+  const rec={start:st.prog.start,end:failDate,days,cyc:cycN()};if(why)rec.why=why;const sn=snapTry(k);if(sn)rec.snap=sn;st.attempts.push(rec);
+  const best=Math.max(...curTries().map(a=>a.days));
   for(const h of st.habits){if(h.stopDay)h.stopDay=1;h.startDay=1;delete h.vers;delete h.stops;delete h.rampFrom;h.rampEnd=BUILD}
   st.prog.start=addD(failDate,1);st.prog.at='00:00';delete st.prog.sf;st.checks={};st.seen={};st.lite=[];st.pauses=[];st.flags.reset={days,best};if(st.flags.icsDone)st.flags.icsStale=true;sel=null;save()}
 function strictRun(){const r=strictScan();if(r&&r.fail){restartJourney(r.date);return strictRun()}return r}
@@ -1130,7 +1187,8 @@ function guardLog(x,date,v,apply,onCancel){if(!isViolation(x,date,v)){apply();re
   fillThumbs(el);$('#cfYes').onclick=()=>{apply();restartJourney(date);closeSheet(el);$$('.sheet.on').forEach(q=>closeSheet(q));render()};
   $('#cfNo').onclick=()=>{closeSheet(el);if(onCancel)onCancel()};openSheet(el)}
 function strictCards(){let h='';const rs=st.flags.reset;
-  if(rs)h+=`<div class="rst"><b>رجعت ليوم ١</b><p>محاولتك اللي فاتت ${rs.days?days(rs.days):'ما كمّلت يوم'}${rs.best>rs.days?`، وأطول محاولة لك ${days(rs.best)}`:''}. النصر صبر ساعة، وهالمرة أطول.</p><button data-act="resetOk">يلا</button></div>`;
+  if(rs){const la=(st.attempts||[]).slice(-1)[0];h+=`<div class="rst"><b>رجعت ليوم ١</b><p>محاولتك اللي فاتت ${rs.days?days(rs.days):'ما كمّلت يوم'}${la&&la.why?`، وانكسرت في «${esc(la.why)}»`:''}${rs.best>rs.days?`. وأطول محاولة لك ${days(rs.best)}`:''}. النصر صبر ساعة، وهالمرة أطول.</p>
+    <p style="margin-top:10px">انحفظت في سجل محاولاتك. وش اللي صار؟ اكتبها عشان تتعلم منها (اختياري)</p><textarea class="field" id="rsNote" maxlength="600" placeholder="مثلاً: كنت مضغوط بالشغل وما جهّزت بديل">${esc(la&&la.note||'')}</textarea><button data-act="resetOk">يلا</button></div>`}
   const r=strictScan();if(r&&r.ask){h+=`<div class="ask"><b>يوم ${N(r.ask)}، ${fGs.format(parse(r.date))}: التزمت؟</b><p>ما سجّلت هذا اليوم. جاوب بصدق، وأي مخالفة ترجّع الرحلة ليوم ١.</p>`;
     for(const x of r.hs)h+=`<div class="askr"><span>${esc(x.name)}</span><button data-sk="${x.id}|${r.date}|1">التزمت</button><button data-sk="${x.id}|${r.date}|0">خالفت</button></div>`;
     if(r.hs.length>1)h+=`<button class="all" data-skall="${r.date}">التزمت بكلها</button>`;h+='</div>'}
@@ -1187,7 +1245,11 @@ document.addEventListener('click',e=>{
   else if(k==='goalAdd')openGoalAdd();
   else if(k==='jPdf')exportPdf();
   else if(k==='jMore'){jAllDays=true;render()}
-  else if(k==='resetOk'){delete st.flags.reset;save();render()}
+  else if(k==='resetOk'){const t=$('#rsNote'),la=(st.attempts||[]).slice(-1)[0];if(t&&la){const v=t.value.trim().slice(0,600);if(v)la.note=v;else delete la.note}delete st.flags.reset;save();render()}
+  else if(k==='tries')openTries();
+  else if(k==='tryOpen')openTry(+a.dataset.i);
+  else if(k==='tdNote'){const i=+a.dataset.i,at=(st.attempts||[])[i],ta=$('#tdTx');if(!at||!ta)return;const v=ta.value.trim().slice(0,600);if(v)at.note=v;else delete at.note;save();toast('انحفظت');if($('#shTries').classList.contains('on'))openTriesKeep();if(tab==='journey')render()}
+  else if(k==='trNote'){const i=+a.dataset.i,at=(st.attempts||[])[i];if(!at)return;const ta=$('#trTx'+i);if(ta){const v=ta.value.trim().slice(0,600);if(v)at.note=v;else delete at.note;save();openTries();toast('انحفظت')}}
   else if(k==='doneList')openDone();
   else if(k==='urge')openUrge(null);
   else if(k==='week')openWeek();
@@ -1236,10 +1298,60 @@ function openLog(id){const x=H(id),date=sel||today(),d=dayN(date),t=target(x,d),
   $('#lClr').onclick=()=>{setV(x,date,null);render();closeSheet(el)};
   openSheet(el)}
 
+// ———— سجل المحاولات ————
+function tryLabel(a,i){return a.done?'خلّصت التسعين':'المحاولة '+N(st.attempts.filter((q,j)=>j<=i&&(q.cyc||0)===(a.cyc||0)&&!q.done).length)}
+function triesRow(a,i,full){const td=st.prog?dayN(today()):0;
+  if(!a){const cd=Math.max(0,Math.min(td-1,LEN));return `<div class="tr cur"><div class="trh"><b>الحالية</b><span>${cd?days(cd):'بدأت اليوم'}</span></div><div class="trb"><i style="width:${Math.round(cd/LEN*100)}%"></i></div><div class="trd">من ${fGs.format(parse(st.prog.start))}</div></div>`}
+  const lab=tryLabel(a,i);
+  const cy=(st.attempts.some(q=>q.cyc&&q.cyc!==a.cyc)||cycN()>1)&&a.cyc?` <em>الدورة ${N(a.cyc)}</em>`:'';
+  return `<div class="tr trbtn${a.done?' ok':''}" role="button" tabindex="0" data-act="tryOpen" data-i="${i}"><div class="trh"><b>${lab}${cy}</b><span>${a.days?days(a.days):'أقل من يوم'}</span></div><div class="trb"><i style="width:${Math.round(a.days/LEN*100)}%"></i></div>
+   <div class="trd">${fGs.format(parse(a.start))} إلى ${fGs.format(parse(a.end))}${a.why?`، انكسرت في «${esc(a.why)}»`:''}</div>
+   ${a.note?`<p class="trn">${esc(a.note)}</p>`:''}<span class="trgo">${full||!a.note?'افتح تفاصيلها':'التفاصيل'} ‹</span></div>`}
+function openTries(){const el=$('#shTries'),all=(st.attempts||[]).map((a,i)=>[a,i]).reverse();const cur=curTries();
+  const best=all.length?Math.max(...all.map(([a])=>a.days)):0;
+  let h=`<p class="muted" style="font-size:15px;line-height:1.8">كل محاولة تنحفظ هنا كاملة: أيامها، ووين وصلت، وكل عادة، وأحداثها. افتح أي وحدة، وشوف وش يتكرر، وخلّ اللي جاية أطول.</p>
+   <div class="stats" style="margin-top:12px"><div class="stat"><b>${N(cur.length+1)}</b><span>المحاولة الحالية</span></div><div class="stat"><b>${N(best)}</b><span>أطول محاولة قبل</span></div></div>`;
+  h+=`<div class="card tries" style="margin-top:14px">${st.prog?triesRow(null):''}${all.map(([a,i])=>triesRow(a,i,true)).join('')}</div>`;
+  $('.sh-b',el).innerHTML=h;openSheet(el)}
+
+function openTriesKeep(){const b=$('.sh-b',$('#shTries')),y=b.scrollTop;openTries();b.scrollTop=y}
+function openTry(i){const a=(st.attempts||[])[i];if(!a)return;const el=$('#shTry');let sn=a.snap,approx=false;
+  if(!sn&&st.prog&&(a.cyc||cycN())===cycN()){const keep=st.prog.start;try{st.prog.start=a.start;sn=snapTry(dayN(a.end))}catch(e){sn=null}finally{st.prog.start=keep}approx=!!sn}
+  const k=a.done?a.days:a.days+1,reach=a.done?LEN:k,dt=n=>addD(a.start,n-1);$('h3',el).textContent=tryLabel(a,i);
+  const ph=a.days>BUILD?'وصلت مرحلة المتابعة':a.days>=7?'كانت في مرحلة التغيير':'كانت في أول أسبوع';const ms=MST.filter(m=>a.days>=m[0]);
+  let h=`<div class="tdh"><div class="tdn"><b>${N(a.days)}</b><small>${a.days===0?'ما كمّلت يوم':a.days===1?'يوم كمّلته':a.days===2?'يومين كمّلتها':a.days<=10?'أيام كمّلتها':'يوم كمّلتها'}</small></div><div><p class="tdt">${a.done?'خلّصت التسعين كاملة':'وصلت يوم '+N(reach)+' وانكسرت فيه'}</p>
+    <p class="muted">${fGy.format(parse(a.start))} إلى ${fGy.format(parse(a.end))}</p><p class="muted">${ph}${ms.length?'، وعدّيت '+ms.map(m=>'يوم '+N(m[0])).join(' و'):''}</p></div></div>`;
+  if(a.why)h+=`<div class="tdwhy"><b>اللي كسرها</b><span>«${esc(a.why)}» يوم ${N(k)}، ${fGs.format(parse(a.end))}</span></div>`;
+  if(sn){const nh=sn.h.length;
+    let g='';for(let d=1;d<=sn.d.length;d++){const row=sn.d[d-1],act=[...row].filter(c=>c!=='x'),ok=act.filter(c=>c==='d').length;let c='cell',sty='';
+      if(!act.length)c+=' fut';else if(ok===act.length)c+=' full';else if(act.some(c2=>c2==='m'))c+=' zero';else if(ok||act.some(c2=>c2==='p')){c+=' half';sty=` style="--f:${Math.round((ok+act.filter(c2=>c2==='p').length*.5)/act.length*100)}%"`}else c+=' zero';
+      if(!a.done&&d===sn.d.length)c+=' fail';g+=`<div class="${c}"${sty}><span>${N(d)}</span></div>`}
+    h+=`<div class="sec-h">أيامها</div><div class="phase"><div class="grid">${g}</div></div><div class="legend"><span><i class="f"></i>كامل</span><span><i class="h"></i>جزئي</span><span><i class="z"></i>فات</span><span><i style="border-color:var(--acc);border-width:2px"></i>يوم الكسر</span></div>`;
+    h+='<div class="sec-h">كل عادة</div><div class="card" style="padding:2px 16px">';
+    for(let j=0;j<nh;j++){const col=sn.d.map(r=>r[j]),act=col.filter(c=>c!=='x'),ok=act.filter(c=>c==='d').length;let run=0,best=0;for(const c of col){if(c==='x')continue;if(c==='d'){run++;if(run>best)best=run}else run=0}
+      let sp='<div class="strip">';for(const c of col)sp+=`<i class="${c==='d'?'d':c==='p'?'p':c==='x'?'x':c==='m'?'mm':''}"></i>`;sp+='</div>';
+      h+=`<div class="hrow"><div class="top"><b style="font-weight:700">${esc(sn.h[j])}</b><span>${act.length?Math.round(ok/act.length*100).toLocaleString('ar-SA')+'٪':'—'}، أطول سلسلة ${N(best)}</span></div>${sp}</div>`}
+    h+='</div>';if(approx)h+='<p class="small muted" style="margin-top:8px">هذي المحاولة قبل تحديث السجل، فتفاصيل أيامها محسوبة من تسجيلاتك وممكن تكون تقريبية.</p>'}
+  else h+='<p class="small muted" style="margin-top:16px">تفاصيل الأيام ما انحفظت لهالمحاولة لأنها قبل تحديث السجل.</p>';
+  // الأحداث: كل شي انسجّل بتاريخ داخل المحاولة
+  const ev={},add=(date,t,html)=>{(ev[date]=ev[date]||[]).push([t,html])},inR=date=>date>=a.start&&date<=a.end;
+  for(const d in st.notes||{})if(inR(d)&&st.notes[d])add(d,0,`<b>ملاحظة اليوم</b><p>${esc(st.notes[d])}</p>`);
+  for(const j of st.journal||[]){const d=dayOfT(j.t);if(!inR(d))continue;const tx=(j.text||'').trim(),nm=(j.media||[]).length;
+    add(d,j.t,`<b>فضفضة، ${fTime.format(new Date(j.t))}</b>${tx?`<p>${esc(tx.length>280?tx.slice(0,280)+'…':tx)}</p>`:''}${nm?`<p class="small muted">معها ${nm===1?'صورة أو فيديو':qty(nm,'صورة وفيديو')}</p>`:''}`)}
+  const ud={};for(const u of st.urges||[]){const d=dayOfT(u.t);if(!inR(d))continue;const q=ud[d]=ud[d]||{n:0,ok:0,w:{}};q.n++;if(u.ok)q.ok++;if(u.why){const w=(WHY.find(x=>x[0]===u.why)||[])[1];if(w)q.w[w]=1}}
+  for(const d in ud){const q=ud[d],ws=Object.keys(q.w);add(d,1,`<b>${q.n===1?'جتك رغبة':'جتك رغبة '+qty(q.n,'مرة')}</b><p>${q.ok?'عدّيت '+(q.ok===q.n?(q.n===1?'منها':'منها كلها'):N(q.ok)):'ما عدّيتها'}${ws.length?'، والسبب: '+ws.join('، '):''}</p>`)}
+  for(const d in st.altLog||{}){if(!inR(d))continue;let n=0;for(const x in st.altLog[d])n+=st.altLog[d][x];if(n)add(d,2,`<b>بدائل</b><p>سوّيت ${n===1?'بديل':qty(n,'بديل')}</p>`)}
+  for(const d in st.weekly||{})if(inR(d)&&st.weekly[d].note)add(d,3,`<b>وقفة الأسبوع</b><p>${esc(st.weekly[d].note)}</p>`);
+  const evd=Object.keys(ev).sort();h+=`<div class="sec-h">أحداثها</div>`;
+  if(!evd.length)h+='<p class="small muted">ما سجّلت فيها ملاحظات ولا فضفضة ولا رغبات.</p>';
+  else{h+='<div class="tdev">';for(const d of evd){const n=Math.round((parse(d)-parse(a.start))/864e5)+1;h+=`<div class="tde"><div class="tdd">يوم ${N(n)}<small>${fGs.format(parse(d))}</small></div><div class="tdc">${ev[d].sort((x,y)=>x[0]-y[0]).map(x=>`<div>${x[1]}</div>`).join('')}</div></div>`}h+='</div>'}
+  h+=`<div class="sec-h">${a.done?'ملاحظتك':'وش اللي صار؟'}</div><textarea class="field" id="tdTx" maxlength="600" placeholder="وش اللي كسرها؟ وش تسوي غير المرة الجاية؟">${esc(a.note||'')}</textarea><button class="sec sm" data-act="tdNote" data-i="${i}">احفظ الملاحظة</button>`;
+  $('.sh-b',el).innerHTML=h;if(el.classList.contains('on'))$('.sh-b',el).scrollTop=0;else openSheet(el)}
+
 // ———— التسعين ————
 const MST=[[7,'أسبوع'],[21,'التغيير'],[30,'شهر'],[66,'التثبيت'],[90,'النهاية']];
 function jHero(td,ds){const cd=Math.min(td,LEN),C=2*Math.PI*48,off=C*(1-cd/LEN);
-  const na=(st.attempts||[]).length;const stg=(td>LEN?'خلّصت التسعين':td<=BUILD?'مرحلة التغيير':'مرحلة المتابعة')+(na&&td<=LEN?'، المحاولة '+N(na+1):'');
+  const na=curTries().length;const stg=(td>LEN?'خلّصت التسعين':td<=BUILD?'مرحلة التغيير':'مرحلة المتابعة')+(na&&td<=LEN?'، المحاولة '+N(na+1):'');
   const y=td>1?dayInfo(dateOf(td-1)):null;let m;
   if(td>LEN)m='خلّصت التسعين يوم. هذا إنجاز يستاهل تفتخر فيه.';
   else if(td===1)m='أول يوم. خطوة صغيرة اليوم تكفي.';
@@ -1269,8 +1381,10 @@ function renderJourney(){const v=$('#vJourney'),td=dayN(today());let h=`<h2 clas
   h+=`<div class="legend"><span><i class="f"></i>كامل</span><span><i class="h"></i>جزئي</span><span><i class="z"></i>فات</span><span><i style="border-style:dotted;border-width:2px;border-color:var(--mute)"></i>يوم ٦٦</span></div>`;
   const sb=x=>x==null?'':`<div class="sb"><i style="width:${Math.round(x*100)}%"></i></div>`;const cf=countFull();
   h+=`<div class="sec-h">الأرقام</div><div class="stats"><div class="stat"><b>${pct(a)}</b><span>التزامك في التغيير</span>${sb(a)}</div><div class="stat"><b>${td>BUILD?pct(b):'—'}</b><span>التزامك في المتابعة</span>${td>BUILD?sb(b):''}</div>
-   <div class="stat"><b>${N((st.attempts||[]).length+1)}</b><span>${(st.attempts||[]).length?'المحاولة الحالية، وأطول وحدة قبلها '+days(Math.max(...st.attempts.map(q=>q.days))):'أول محاولة، كمّلها لين ٩٠'}</span></div><div class="stat"><b>${N(cf)}</b><span>يوم كامل من ${N(cd)}</span>${sb(cd?cf/cd:null)}</div></div>
+   <button class="stat tap" data-act="tries"><b>${N(curTries().length+1)}</b><span>${curTries().length?'المحاولة الحالية، وأطول وحدة قبلها '+days(Math.max(...curTries().map(q=>q.days))):'أول محاولة، كمّلها لين ٩٠'}</span></button><div class="stat"><b>${N(cf)}</b><span>يوم كامل من ${N(cd)}</span>${sb(cd?cf/cd:null)}</div></div>
    <p class="small muted" style="margin-top:10px">الالتزام كامل: أي مخالفة في أي عادة ترجّع الرحلة كلها ليوم ١.</p>`;
+  if((st.attempts||[]).length){const all=st.attempts.map((a,i)=>[a,i]).reverse();h+=`<div class="sec-h">محاولاتك</div><div class="card tries">${triesRow(null)}${all.slice(0,3).map(([a,i])=>triesRow(a,i)).join('')}
+    <button class="sec" data-act="tries" style="margin-top:12px">${all.length>3?'كل المحاولات ('+N(all.length)+')':'افتح السجل واكتب ملاحظاتك'}</button></div>`}
   const sv=savingsAll(),us=urgeStats(null);let al=0;for(const k in st.altLog)for(const i in st.altLog[k])al+=st.altLog[k][i];
   if(sv.sar>=1||sv.min>=1||us||al){h+='<div class="card" style="padding:2px 16px;margin-top:12px">';if(sv.sar>=1||sv.min>=1)h+=`<div class="kv"><span>وفّرت</span><span>${saveText(sv)}</span></div>`;
     if(us)h+=`<div class="kv"><span>الرغبات</span><span>${N(us.n)}${us.ans?'، عدّيت '+N(us.ok):''}</span></div>`;if(al)h+=`<div class="kv"><span>بدائل سوّيتها</span><span>${N(al)}</span></div>`;h+='</div>'}
@@ -1438,7 +1552,8 @@ $('#wiz').addEventListener('change',e=>{if(e.target.id==='wCity'){if(e.target.va
 $('#wzBack').onclick=()=>{if(wz.next&&wz.step===1&&st.prog){$('#wiz').hidden=true;return}wz.step=Math.max(0,wz.step-1);drawWiz()};
 function finishWiz(){const r=$('#wRem');if(r&&r.value)wz.remind=r.value;assignStarts();const start=wizStart();
   if(wz.next&&st.prog){st.history.push({start:st.prog.start,cycle:st.prog.cycle,habits:st.habits.map(x=>({name:x.name,pct:habitPct(x,1,LEN)})),full:countFull()})}
-  st.prog={start,cycle:(st.prog?st.prog.cycle||1:0)+1,at:wz.at||'00:00'};if(wz.media.length)st.prog.media=wz.media.map(m=>({id:m.id,k:m.k}));st.attempts=[];delete st.flags.reset;const oldH=st.habits;st.habits=wz.picked.map(p=>Object.assign(flatten(p),{rampEnd:p.carried?BUILD:rampFor(p,p.startDay)}));
+  if(st.prog){const oc=cycN();st.attempts=(st.attempts||[]).map(a=>a.cyc?a:Object.assign(a,{cyc:oc}));const td=dayN(today());if(td>1){const dd=Math.min(td-1,LEN),sn=snapTry(dd);st.attempts.push(Object.assign({start:st.prog.start,end:dateOf(dd),days:dd,cyc:oc},dd>=LEN?{done:1}:{},sn?{snap:sn}:{}))}st.attempts=st.attempts.slice(-200)}
+  st.prog={start,cycle:(st.prog?st.prog.cycle||1:0)+1,at:wz.at||'00:00'};if(wz.media.length)st.prog.media=wz.media.map(m=>({id:m.id,k:m.k}));delete st.flags.reset;const oldH=st.habits;st.habits=wz.picked.map(p=>Object.assign(flatten(p),{rampEnd:p.carried?BUILD:rampFor(p,p.startDay)}));
   const rel=id=>{const o=oldH.find(h=>h.id===id);const n=o&&st.habits.find(h=>h.name===o.name);return n?n.id:null};
   for(const q of st.alts||[]){if(q.link)q.link=rel(q.link)}for(const u of st.urges||[]){if(u.h)u.h=rel(u.h)}for(const h of st.habits)delete h.carried;st.checks={};st.seen={};
   st.settings.remind=wz.remind;st.flags.icsOffer=1;st.flags.icsDone=0;save();$('#wiz').hidden=true;sel=null;setTab('today');
@@ -1469,12 +1584,43 @@ function altIcs(a,at,rp){const [d,t]=at.split('T'),stamp=new Date().toISOString(
   if(rp==='d')L.push('RRULE:FREQ=DAILY');else if(rp==='w')L.push('RRULE:FREQ=WEEKLY');
   L.push('SUMMARY:'+sm,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sm,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR');return icsFold(L)}
 const RPT=[['o','مرة وحدة'],['d','كل يوم'],['w','كل أسبوع']];
-// النسخة الاحتياطية تشمل صور الذكرى (بدون الفيديو عشان الحجم)
+// النسخة العادية تشمل صور الذكرى (بدون الفيديو عشان الحجم)، والكاملة (zip) فيها الفيديو
 const b2d=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(null);fr.readAsDataURL(b)});
 async function backupText(){const o=JSON.parse(JSON.stringify(st)),jm={};for(const e of (st.journal||[]).concat([{media:(st.prog&&st.prog.media)||[]}]))for(const m of e.media){const ids=m.k==='v'?[m.id+'t']:[m.id];for(const id of ids){try{const b=await mGet(id);if(b){const d=await b2d(b);if(d&&/^data:image\/jpeg;base64,/.test(d))jm[id]=d}}catch(x){}}}
   if(Object.keys(jm).length)o.jm=jm;return JSON.stringify(o)}
 async function restoreMedia(o){if(!o||!o.jm||typeof o.jm!=='object')return;const want=new Set();for(const e of (st.journal||[]).concat([{media:(st.prog&&st.prog.media)||[]}]))for(const m of e.media)want.add(m.k==='v'?m.id+'t':m.id);
   for(const id in o.jm){if(!want.has(id))continue;const d=o.jm[id];if(typeof d!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d)||d.length>20e6)continue;try{const bin=atob(d.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await mPut(id,new Blob([u],{type:'image/jpeg'}))}catch(x){}}}
+// ———— النسخة الكاملة مع الفيديوهات: ملف zip (بدون ضغط) فيه البيانات وكل الصور والفيديوهات ————
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+async function crcBlob(b,onp){let c=0xFFFFFFFF;const CH=4<<20;for(let o=0;o<b.size;o+=CH){const u=new Uint8Array(await b.slice(o,o+CH).arrayBuffer());for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);if(onp)onp(u.length)}return(c^0xFFFFFFFF)>>>0}
+function mediaIds(){const out=[];for(const e of (st.journal||[]).concat([{media:(st.prog&&st.prog.media)||[]}]))for(const m of e.media||[]){out.push(m.id);if(m.k==='v')out.push(m.id+'t')}return[...new Set(out)]}
+async function mediaInfo(){let n=0,v=0,bytes=0;for(const id of mediaIds()){try{const b=await mGet(id);if(b){n++;bytes+=b.size;if(/^video\//.test(b.type))v++}}catch(x){}}return{n,v,bytes}}
+const mb=x=>x<1e6?'أقل من ميقا':N(Math.max(1,Math.round(x/1e6)))+' ميقا';
+async function buildFullZip(onp){const o=JSON.parse(JSON.stringify(st)),mm={},ents=[];
+  for(const id of mediaIds()){try{const b=await mGet(id);if(b){ents.push({name:'media/'+id,blob:b});mm[id]=b.type||''}}catch(x){}}
+  o.mm=mm;ents.unshift({name:'tahawwul.json',blob:new Blob([JSON.stringify(o)],{type:'application/json'})});
+  const total=ents.reduce((a,e)=>a+e.blob.size,0);if(total>3.9e9)throw new Error('big');let done=0;
+  const d=new Date(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),enc=new TextEncoder();
+  const parts=[],cen=[];let off=0;
+  for(const e of ents){const crc=await crcBlob(e.blob,k=>{done+=k;if(onp)onp(done/total)}),nm=enc.encode(e.name),sz=e.blob.size;
+    const h=new Uint8Array(30+nm.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint16(8,0,true);v.setUint16(10,tm,true);v.setUint16(12,dt,true);v.setUint32(14,crc,true);v.setUint32(18,sz,true);v.setUint32(22,sz,true);v.setUint16(26,nm.length,true);v.setUint16(28,0,true);h.set(nm,30);
+    const c=new Uint8Array(46+nm.length),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x0800,true);w.setUint16(10,0,true);w.setUint16(12,tm,true);w.setUint16(14,dt,true);w.setUint32(16,crc,true);w.setUint32(20,sz,true);w.setUint32(24,sz,true);w.setUint16(28,nm.length,true);w.setUint32(42,off,true);c.set(nm,46);
+    parts.push(h,e.blob);cen.push(c);off+=h.length+sz}
+  const cs=cen.reduce((a,c)=>a+c.length,0),eo=new Uint8Array(22),ev=new DataView(eo.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,ents.length,true);ev.setUint16(10,ents.length,true);ev.setUint32(12,cs,true);ev.setUint32(16,off,true);
+  return new File(parts.concat(cen,[eo]),'tahawwul-full-'+today()+'.zip',{type:'application/zip'})}
+// يقرأ النسخة الكاملة (ملفات مخزّنة بدون ضغط، مثل اللي يطلّعها التطبيق)
+async function readZip(f){const tail=Math.min(f.size,65558),tb=new Uint8Array(await f.slice(f.size-tail).arrayBuffer());let p=-1;
+  for(let i=tb.length-22;i>=0;i--)if(tb[i]===0x50&&tb[i+1]===0x4b&&tb[i+2]===5&&tb[i+3]===6){p=i;break}if(p<0)throw 0;
+  const dv=new DataView(tb.buffer,tb.byteOffset+p),n=dv.getUint16(10,true),cs=dv.getUint32(12,true),co=dv.getUint32(16,true);if(n>5000||co+cs>f.size)throw 0;
+  const cd=new Uint8Array(await f.slice(co,co+cs).arrayBuffer()),cv=new DataView(cd.buffer),td=new TextDecoder(),out=[];let q=0;
+  for(let i=0;i<n;i++){if(q+46>cd.length||cv.getUint32(q,true)!==0x02014b50)throw 0;const meth=cv.getUint16(q+10,true),sz=cv.getUint32(q+20,true),nl=cv.getUint16(q+28,true),el=cv.getUint16(q+30,true),cl=cv.getUint16(q+32,true),lo=cv.getUint32(q+42,true),name=td.decode(cd.subarray(q+46,q+46+nl));q+=46+nl+el+cl;
+    if(lo+30>f.size)continue;const lh=new DataView(await f.slice(lo,lo+30).arrayBuffer());if(lh.getUint32(0,true)!==0x04034b50)continue;const ds=lo+30+lh.getUint16(26,true)+lh.getUint16(28,true);if(meth!==0||ds+sz>f.size)continue;out.push({name,blob:f.slice(ds,ds+sz)})}
+  return out}
+async function restoreZip(f){const ents=await readZip(f),j=ents.find(e=>e.name==='tahawwul.json');if(!j||j.blob.size>60e6)throw 0;const o=JSON.parse(await j.blob.text());if(!o||!o.v||!Array.isArray(o.habits))throw 0;
+  const bk=JSON.stringify(st);st=clean(o);save();const want=new Set(mediaIds()),mm=o.mm&&typeof o.mm==='object'?o.mm:{};let n=0;
+  for(const e of ents){const m=/^media\/([a-z0-9]{1,41})$/i.exec(e.name);if(!m||!want.has(m[1]))continue;let ty=typeof mm[m[1]]==='string'&&/^(image|video)\/[a-z0-9.+-]{1,40}$/i.test(mm[m[1]])?mm[m[1]]:'';if(!ty)ty=/t$/.test(m[1])?'image/jpeg':'application/octet-stream';
+    try{await mPut(m[1],new Blob([e.blob],{type:ty}));n++}catch(x){}}
+  return{bk,n}}
 async function shareFile(txt,name,type,title,hint){try{const f=new File([txt],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return true}}catch(e){if(e&&e.name==='AbortError')return false}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);if(hint)toast(hint);return true}catch(e){toast('ما قدرت أطلع الملف');return false}}
 async function exportIcs(){const ok=await shareFile(icsText(),'tahawwul.ics','text/calendar','تذكير تحوّل','افتح الملف واختر «إضافة الكل»');if(ok){st.flags.icsDone=1;st.flags.icsStale=0;save();render()}}
@@ -1544,9 +1690,30 @@ function qtHtml(sw){if(qi==null){const d=today();let h=0;for(const c of d)h=(h*3
   const q=QT[qi];return `<button class="qt${sw?' sw':''}" id="qtB" aria-label="الكلمة التالية">${q[0].map(l=>`<span class="l">${l}</span>`).join('')}<small>${q[1]}</small></button>`}
 const MSH=[[5,'٥ دقائق'],[15,'ربع ساعة'],[30,'نص ساعة'],[60,'ساعة']];
 const mtr=m=>{const n=[5,15,30,60].indexOf(m)+1;return `<span class="mtr" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`};
+// تذكيرات الآيفون عن طريق اختصار اسمه Tahawwul يستقبل {t: العنوان، d: التاريخ والوقت}
+const SC_NAME='Tahawwul';
+const scUrl=(t,d)=>'shortcuts://run-shortcut?name='+encodeURIComponent(SC_NAME)+'&input=text&text='+encodeURIComponent(JSON.stringify({t,d}));
+function openScHelp(first){const el=$('#shSc');$('.sh-b',el).innerHTML=`<p style="font-size:15px;line-height:1.8">التطبيق ما يقدر يكتب في «التذكيرات» مباشرة، فنستخدم اختصار صغير تسويه مرة وحدة بس.</p>
+  <ol class="scs">
+   <li>افتح تطبيق <b>الاختصارات</b>، واضغط <b>+</b> عشان تسوي اختصار جديد.</li>
+   <li>سمّه بالضبط: <code dir="ltr">${SC_NAME}</code></li>
+   <li>أضف إجراء <b>الحصول على قاموس من المدخل</b> <small class="en" dir="ltr">Get Dictionary from Input</small>، وخلّ مدخله <b>مدخل الاختصار</b> <small class="en" dir="ltr">Shortcut Input</small>.</li>
+   <li>أضف إجراء <b>الحصول على قيمة القاموس</b> <small class="en" dir="ltr">Get Dictionary Value</small>، واكتب المفتاح: <code dir="ltr">t</code></li>
+   <li>أضف إجراء <b>الحصول على قيمة القاموس</b> مرة ثانية، واكتب المفتاح: <code dir="ltr">d</code>. واضغط على كلمة «القاموس» فيه واختر <b>القاموس</b> اللي من الخطوة ٣، مو قيمة الخطوة ٤.</li>
+   <li>أضف إجراء <b>إضافة تذكير جديد</b> <small class="en" dir="ltr">Add New Reminder</small>. خلّ العنوان <b>قيمة القاموس</b> الأولى (t)، وفعّل <b>التنبيه</b> واختر الوقت <b>قيمة القاموس</b> الثانية (d).</li>
+   <li>احفظ. أول مرة يشتغل بيسألك تسمح له يوصل للتذكيرات، اسمح.</li>
+  </ol>
+  <p class="small muted" style="margin-top:10px">بعدها زر «لتذكيرات الآيفون» يفتح الاختصارات لحظة ويسوي التذكير بالعنوان والوقت.</p>
+  <div style="display:grid;gap:10px;margin-top:16px"><button class="sec" id="scTest">جرّب الاختصار الحين</button><button class="pri" id="scOk">سوّيته، كمّل</button></div>`;
+  $('#scTest').onclick=()=>{const d=new Date(now().getTime()+5*60000);location.href=scUrl('تجربة من تحوّل',iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes()))};
+  $('#scOk').onclick=()=>{try{localStorage.setItem('tahawwul-sc','1')}catch(e){}closeSheet(el);toast(first?'تمام، اضغط «لتذكيرات الآيفون» مرة ثانية':'تمام')};openSheet(el)}
 function remTxt(rm){const d=parse(rm.at.slice(0,10)),[hh,mm]=rm.at.slice(11).split(':').map(Number);d.setHours(hh,mm);return (rm.rp==='d'?'كل يوم':rm.rp==='w'?'كل '+fW.format(d):fGs.format(d))+' الساعة '+fTime.format(d)}
-function altRow(a){const i=a.imp||2,td=!a.once&&(st.altLog[today()]||{})[a.id];
-  const sub=(a.once?'<svg><use href="#i-one"/></svg>مرة وحدة':`<svg><use href="#i-rep"/></svg>متكررة${td?'، سوّيتها اليوم':''}`)+(a.rem?`<span class="rb"><svg><use href="#i-bell"/></svg>${remTxt(a.rem)}</span>`:'');
+// كم مرة سوّيت المهمة المتكررة، ومتى
+function altHist(id){const ds=[];let n=0;for(const d in st.altLog){const c=(st.altLog[d]||{})[id];if(c){n+=c;ds.push(d)}}ds.sort();return{n,ds,last:ds[ds.length-1]||null}}
+const times=n=>n===1?'مرة':n===2?'مرتين':qty(n,'مرة');
+const ago=d=>{const df=diff(d,today());return df===0?'اليوم':df===1?'أمس':df===2?'قبل أمس':df<7?'قبل '+days(df):fGs.format(parse(d))};
+function altRow(a){const i=a.imp||2,td=!a.once&&(st.altLog[today()]||{})[a.id],hn=a.once?0:altHist(a.id).n;
+  const sub=(a.once?'<svg><use href="#i-one"/></svg>مرة وحدة':`<svg><use href="#i-rep"/></svg>متكررة${hn?'، سوّيتها '+times(hn):''}${td?'، منها اليوم':''}`)+(a.rem?`<span class="rb"><svg><use href="#i-bell"/></svg>${remTxt(a.rem)}</span>`:'');
   return `<div class="alt"><span class="dt i${i}" aria-hidden="true"></span><button class="tx" data-altedit="${a.id}">${esc(a.text)}<small${td?' class="today"':''}>${sub}</small></button><span class="il i${i}">${impTxt(i)}</span><button class="fin${td?' did':''}" data-altfin="${a.id}" aria-label="${a.once?'أنجزتها':'سوّيتها اليوم'}"><svg><use href="#i-chk"/></svg></button></div>`}
 function finAlt(id){const a=st.alts.find(x=>x.id===id);if(!a)return;const d=today();
   if(!a.once){const e=st.altLog[d]||(st.altLog[d]={});if(e[id]){delete e[id];if(!Object.keys(e).length)delete st.altLog[d];save();render();return}e[id]=1;save();render();
@@ -1554,13 +1721,18 @@ function finAlt(id){const a=st.alts.find(x=>x.id===id);if(!a)return;const d=toda
   a.done=d;const e=st.altLog[d]||(st.altLog[d]={});e[id]=(e[id]||0)+1;save();render();
   toast('انحفظت في المنجزة','تراجع',()=>{delete a.done;const x=st.altLog[d];if(x&&x[id]){x[id]--;if(!x[id])delete x[id];if(!Object.keys(x).length)delete st.altLog[d]}save();render()})}
 function openDone(){const el=$('#shDone');const draw=()=>{const ds=st.alts.filter(a=>a.done).sort((a,b)=>b.done.localeCompare(a.done)||a.text.localeCompare(b.text,'ar'));
-  let h='';if(!ds.length)h='<p class="muted" style="text-align:center;padding:30px 0">ما فيه مهام منجزة للحين.</p>';
-  else{h='<div class="dlist">';let last='';for(const a of ds){if(a.done!==last){last=a.done;const df=diff(a.done,today());h+=`<div class="dd">${df===0?'اليوم':df===1?'أمس':fGs.format(parse(a.done))}</div>`}
+  const rp=st.alts.filter(a=>!a.once&&!a.done).map(a=>[a,altHist(a.id)]).filter(x=>x[1].n).sort((x,y)=>y[1].n-x[1].n||(y[1].last||'').localeCompare(x[1].last||''));
+  let h='';if(!ds.length&&!rp.length)h='<p class="muted" style="text-align:center;padding:30px 0">ما فيه مهام منجزة للحين.</p>';
+  if(rp.length){const td=today();h+=`<div class="sec-h" style="margin-top:4px">المتكررة</div><div class="rlist">`;
+    for(const [a,q] of rp){const wk=q.ds.filter(d=>d>addD(td,-7)).reduce((s2,d)=>s2+st.altLog[d][a.id],0);let dots='';for(let k=13;k>=0;k--){const d=addD(td,-k);dots+=`<i class="${(st.altLog[d]||{})[a.id]?'on':''}${k===0?' t':''}"></i>`}
+      h+=`<div class="rrow"><div class="rtop"><span class="rn"><b>${N(q.n)}</b><small>${q.n===1?'مرة':q.n===2?'مرتين':q.n<=10?'مرات':'مرة'}</small></span><div class="rtx"><b>${esc(a.text)}</b><small>آخر مرة ${ago(q.last)}${wk?'، وهالأسبوع '+times(wk):''}</small></div></div><div class="rdots" aria-label="آخر أسبوعين">${dots}</div></div>`}
+    h+='</div><p class="small muted" style="margin-top:6px">النقاط آخر أسبوعين، وآخر نقطة اليوم. المتكررة تبقى في البدائل، وتنعد هنا كل مرة تسويها.</p>'}
+  if(ds.length){h+=(rp.length?'<div class="sec-h">خلّصتها مرة وحدة</div>':'')+'<div class="dlist">';let last='';for(const a of ds){if(a.done!==last){last=a.done;const df=diff(a.done,today());h+=`<div class="dd">${df===0?'اليوم':df===1?'أمس':fGs.format(parse(a.done))}</div>`}
     h+=`<div class="drow"><span class="ok"><svg><use href="#i-chk"/></svg></span><span>${esc(a.text)}</span><button data-unfin="${a.id}">رجّعها</button></div>`}h+='</div>'}
   $('.sh-b',el).innerHTML=h;$$('[data-unfin]',el).forEach(b=>b.onclick=()=>{const a=st.alts.find(x=>x.id===b.dataset.unfin);if(a){delete a.done;save();render();draw();toast('رجعت للبدائل')}})};
   draw();openSheet(el)}
 function renderAltsQt(){const b=$('#qtB');if(b)b.onclick=()=>{qi=(qi+1)%QT.length;b.outerHTML=qtHtml(true);renderAltsQt()}}
-function renderAlts(){const v=$('#vAlts');const act=st.alts.filter(a=>!a.done),n=act.length,hi=act.filter(a=>(a.imp||2)===3).length,nd=st.alts.length-n;
+function renderAlts(){const v=$('#vAlts');const act=st.alts.filter(a=>!a.done),n=act.length,hi=act.filter(a=>(a.imp||2)===3).length,nd=st.alts.length-n+st.alts.filter(a=>!a.once&&!a.done&&altHist(a.id).n).length;
   let h=`<h2 class="ttl">البدائل</h2>${qtHtml(false)}<div class="altop"><p class="alsub">${n?`${n===1?'مهمة وحدة':n===2?'مهمتين':qty(n,'مهمة')}${hi?`، ${hi===1?'وحدة منها':hi===2?'ثنتين منها':N(hi)+' منها'} أهميتها عالية`:''}`:''}</p><button class="dbtn" data-act="doneList"><svg><use href="#i-box"/></svg>المنجزة${nd?`<b>${N(nd)}</b>`:''}</button></div>`;
   if(!n&&!nd)h+=`<div class="aempty"><div class="ic"><svg><use href="#i-swap"/></svg></div><b>قائمتك فاضية</b><p>اضغط زر + تحت وأضف أول مهمة.</p></div>`;
   const secs=[...MINS.map(m=>[m[0],m[1]]),[null,'بدون وقت']];
@@ -1604,14 +1776,20 @@ function openAlt(a){if(!a)return;const el=$('#shAlt'),x={...a};const nx=new Date
     <label class="lbl">الوقت</label><div class="seg">${MSH.map(m=>`<button data-am="${m[0]}" aria-pressed="${x.mins===m[0]}">${m[1]}</button>`).join('')}<button data-am="" aria-pressed="${x.mins==null}">بدون</button></div>
     <label class="lbl">الأهمية</label><div class="seg">${IMP.map(m=>`<button data-ai="${m[0]}" aria-pressed="${(x.imp||2)===m[0]}"><span class="dt i${m[0]}"></span>${m[1]}</button>`).join('')}</div>
     <label class="lbl">النوع</label><div class="seg">${REP.map(m=>`<button data-ao="${m[0]}" aria-pressed="${(x.once?1:0)===m[0]}"><svg style="width:15px;height:15px"><use href="#i-${m[0]?'one':'rep'}"/></svg>${m[1]}</button>`).join('')}</div>`;
-    h+=`<div class="remb"><b><svg><use href="#i-bell"/></svg>ذكّرني في التقويم</b>${a.rem?`<p class="small muted">آخر تذكير أضفته: ${remTxt(a.rem)}</p>`:''}
+    h+=`<div class="remb"><b><svg><use href="#i-bell"/></svg>ذكّرني</b>${a.rem?`<p class="small muted">آخر تذكير أضفته: ${remTxt(a.rem)}</p>`:''}
      <div class="remrow"><input type="date" class="field" id="arD" value="${r.d}" min="${today()}"><input type="time" class="field" id="arT" value="${r.t}"></div>
      <div class="seg" style="margin-top:8px">${RPT.map(q=>`<button data-arp="${q[0]}" aria-pressed="${r.rp===q[0]}">${q[1]}</button>`).join('')}</div>
-     <button class="sec" id="arGo" style="margin-top:10px">أضف التذكير للتقويم</button></div>`;
+     <div class="row2" style="margin-top:10px"><button class="sec" id="arRm"${r.rp!=='o'?' disabled':''}>لتذكيرات الآيفون</button><button class="sec" id="arGo">للتقويم</button></div>
+     <p class="small muted" style="margin-top:6px">${r.rp!=='o'?'التكرار يشتغل في التقويم بس. للتذكيرات اختر «مرة وحدة».':'التذكيرات تبقى في قائمتك لين تعلّم عليها.'} <button class="lnk" id="arHow">أول مرة؟ جهّز الاختصار</button></p></div>`;
     h+=`<div style="margin-top:20px"><button class="pri" id="aSave">احفظ</button></div><div style="margin-top:6px"><button class="ghost danger" id="aDel">احذفها</button></div>`;
     $('.sh-b',el).innerHTML=h;const tx=$('#aTx');tx.oninput=()=>{x.text=tx.value};
     $('#arD').onchange=e=>{r.d=e.target.value||r.d};$('#arT').onchange=e=>{r.t=e.target.value||r.t};
-    $$('[data-arp]',el).forEach(b=>b.onclick=()=>{r.rp=b.dataset.arp;$$('[data-arp]',el).forEach(o=>o.setAttribute('aria-pressed',o===b))});
+    $$('[data-arp]',el).forEach(b=>b.onclick=()=>{r.rp=b.dataset.arp;draw()});
+    $('#arHow').onclick=openScHelp;
+    $('#arRm').onclick=()=>{if(r.rp!=='o')return;const at=r.d+'T'+r.t,t=(x.text.trim()||a.text).slice(0,120);
+      if(!localStorage.getItem('tahawwul-sc')){openScHelp(true);return}
+      const q=st.alts.find(z=>z.id===a.id);if(q){q.rem={at,rp:'o'};a.rem=q.rem;save();render()}
+      location.href=scUrl(t,r.d+' '+r.t)};
     $('#arGo').onclick=async()=>{const at=r.d+'T'+r.t,tmp=Object.assign({},a,{text:x.text.trim()||a.text,mins:x.mins});const ok=await shareFile(altIcs(tmp,at,r.rp),'tahawwul-reminder.ics','text/calendar','تذكير '+tmp.text,'افتح الملف واختر «إضافة»');
       if(ok){const q=st.alts.find(z=>z.id===a.id);if(q){q.rem={at,rp:r.rp};a.rem=q.rem;save();render();draw();toast('جاهز. أضفه للتقويم من الملف')}}};
     $$('[data-am]',el).forEach(b=>b.onclick=()=>{x.mins=b.dataset.am?+b.dataset.am:null;draw()});
@@ -1810,7 +1988,8 @@ function openSettings(){const el=$('#shSet'),t=st.settings.theme;let h=(st.prog?
     <div style="margin-top:12px"><button class="sec" data-act="ram">أوقات رمضان لعاداتك</button></div>
     <div class="sec-h">الرحلة</div>${curPause()?'<button class="sec" data-act="resume" style="margin-bottom:6px">كمّل الرحلة</button>':''}<div class="set-row"><span>بدأت</span><input type="date" id="sStart" value="${st.prog.start}"></div><div class="set-row"><span>الساعة</span><input type="time" id="sAt" value="${st.prog.at||'00:00'}"></div><div style="margin:8px 0"><button class="sec" data-act="startMedia">شعلة البداية: صورة وفيديو</button></div><p class="small muted">تغيير البداية يحرّك أرقام الأيام كلها.</p>`}
   h+=`<div class="sec-h">بياناتك</div><p class="small muted">كل شي محفوظ في جوالك بس. لو حذفت التطبيق من الشاشة الرئيسية تنحذف بياناته، فخذ نسخة في «الملفات».</p><p class="small muted" id="sLast" style="margin-top:4px">${st.flags.lastBk?'آخر نسخة: '+fGy.format(new Date(st.flags.lastBk)):'ما أخذت نسخة للحين.'}</p>
-   <div class="row2" style="margin-top:10px"><button class="sec" id="sSave">احفظ نسخة</button><button class="sec" id="sLoad">استرجع</button></div>`;
+   <div class="row2" style="margin-top:10px"><button class="sec" id="sSave">احفظ نسخة</button><button class="sec" id="sLoad">استرجع</button></div>
+   <div class="fullbk"><b>نسخة كاملة مع الفيديوهات</b><p class="small muted">النسخة العادية خفيفة وفيها كل بياناتك وصورك، بس بدون الفيديوهات. الكاملة فيها الفيديوهات بعد، وتسترجعها من نفس زر «استرجع».</p><p class="small muted" id="sFullInfo">أحسب الحجم…</p><button class="sec" id="sFull">جهّز النسخة الكاملة</button></div>`;
   if(st.history.length){h+='<div class="sec-h">دوراتك السابقة</div><div class="card" style="padding:2px 16px">'+st.history.map(c=>`<div class="up"><span>دورة ${N(c.cycle||1)}، ${fGs.format(parse(c.start))}</span><span>${N(c.full||0)} يوم كامل</span></div>`).join('')+'</div>'}
   h+=`<div class="sec-h">الفكرة</div><p class="small" style="line-height:1.8">٢١ يوم تغيير: العادات تدخل وحدة ورا وحدة. اللي تبنيها تبدأ على هدفها من يوم دخولها، واللي تتركها تنقطع كامل من أول يوم. بعدها متابعة لين يوم ٩٠. يوم ٢١ مراجعة، ويوم ٦٦ وقفة. والالتزام كامل: أي مخالفة في أي عادة ترجّع الرحلة كلها ليوم ١.</p>
    <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:center"><button class="ghost danger" id="sReset">ابدأ من الصفر</button><span class="small muted">الإصدار ${N(VER)}</span></div>`;
@@ -1823,9 +2002,19 @@ function openSettings(){const el=$('#shSet'),t=st.settings.theme;let h=(st.prog?
   const ss=$('#sStart');if(ss)ss.onchange=()=>{if(ss.value){const old=st.prog.start;st.prog.start=ss.value;icsMoved();save();sel=null;render();setTimeout(()=>toast('تغيّرت البداية، اليوم صار يوم '+N(dayN(today())),'تراجع',()=>{st.prog.start=old;save();render();closeSheet($('#shSet'))}),30);if(0)toast('تغيّرت البداية')}};
   $('#sSave').onclick=async()=>{const ok=await shareFile(await backupText(),'tahawwul-'+today()+'.json','application/json','نسخة تحوّل','انحفظت النسخة');if(ok){st.flags.lastBk=Date.now();save();$('#sLast').textContent='آخر نسخة: '+fGy.format(new Date())}};
   $('#sLoad').onclick=()=>$('#bkFile').click();
+  mediaInfo().then(i=>{const x=$('#sFullInfo');if(x)x.textContent=i.v?`فيها ${i.v===1?'فيديو':qty(i.v,'فيديو')}، والحجم تقريباً ${mb(i.bytes)}.`:i.n?`ما عندك فيديوهات، فالنسخة العادية تكفي (الصور فيها).`:'ما عندك صور ولا فيديوهات للحين.'}).catch(()=>{});
+  let fullF=null;$('#sFull').onclick=async()=>{const b=$('#sFull');
+    // المشاركة لازم تكون من ضغطة مباشرة، فنجهّز الملف أول وبعدين ضغطة ثانية تحفظه
+    if(fullF){const f=fullF;try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'نسخة تحوّل الكاملة'});st.flags.lastBk=Date.now();save();$('#sLast').textContent='آخر نسخة: '+fGy.format(new Date());b.textContent='انحفظت ✓';fullF=null;return}}catch(e){if(e&&e.name==='AbortError')return}
+      const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},60000);toast('احفظ الملف في «الملفات»');return}
+    b.disabled=true;b.textContent='أجهّز النسخة…';try{fullF=await buildFullZip(r=>{b.textContent='أجهّز النسخة… '+Math.round(r*100).toLocaleString('ar-SA')+'٪'});b.disabled=false;b.classList.add('pri');b.classList.remove('sec');b.textContent='جاهزة ('+mb(fullF.size)+')، اضغط واحفظها'}
+    catch(e){b.disabled=false;b.textContent='جهّز النسخة الكاملة';toast(e&&e.message==='big'?'الحجم أكبر من ٤ قيقا، احذف بعض الفيديوهات أول':'ما قدرت أجهّز النسخة')}};
   $('#sReset').onclick=()=>confirm2($('#sReset'),'يمسح كل شي. اضغط مرة ثانية',()=>{const bk=JSON.stringify(st);st=blank();save();closeSheet(el);sel=null;tab='today';render();toast('انمسح كل شي','تراجع',()=>{st=clean(JSON.parse(bk));save();$('#wiz').hidden=true;render()})});
   openSheet(el)}
-$('#bkFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!o.v||!Array.isArray(o.habits)||f.size>400e6)throw 0;
+$('#bkFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const hd=new Uint8Array(await f.slice(0,2).arrayBuffer());if(hd[0]===0x50&&hd[1]===0x4b){toast('أرجّع النسخة الكاملة…');const r=await restoreZip(f);murl.clear();closeSheet($('#shSet'));$('#wiz').hidden=!!st.prog;sel=null;render();
+    toast(r.n?'رجعت بياناتك مع الصور والفيديوهات':'رجعت بياناتك','تراجع',()=>{st=clean(JSON.parse(r.bk));save();render()});return}}catch(x){toast('الملف هذا مو نسخة من تحوّل');return}
+  try{const o=JSON.parse(await f.text());if(!o||!o.v||!Array.isArray(o.habits)||f.size>400e6)throw 0;
   const bk=JSON.stringify(st);st=clean(o);save();await restoreMedia(o);murl.clear();closeSheet($('#shSet'));$('#wiz').hidden=!!st.prog;sel=null;render();toast('رجعت بياناتك','تراجع',()=>{st=clean(JSON.parse(bk));save();render()})}catch(x){toast('الملف هذا مو نسخة من تحوّل')}});
 
 // ———— البداية ————
