@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1XLBVkLlmCHQOGpDlNxeMrEL2xfLg+QfOABIU39iwII='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; media-src blob:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KZbzuBwZiLDBP03m+IrBGIEHFOfdJpoz/226t6tQICg='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; media-src blob:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
@@ -642,7 +642,7 @@ select.field{appearance:none;-webkit-appearance:none}
 
 <script>
 'use strict';
-const VER='1.8.1';
+const VER='1.8.2';
 const KEY='tahawwul-v1';
 const LEN=90, BUILD=21, AUTO=66;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1996,7 +1996,7 @@ function openSettings(){const el=$('#shSet'),t=st.settings.theme;let h=(st.prog?
    <div class="fullbk"><b>نسخة كاملة مع الفيديوهات</b><p class="small muted">النسخة العادية خفيفة وفيها كل بياناتك وصورك، بس بدون الفيديوهات. الكاملة فيها الفيديوهات بعد، وتسترجعها من نفس زر «استرجع».</p><p class="small muted" id="sFullInfo">أحسب الحجم…</p><button class="sec" id="sFull">جهّز النسخة الكاملة</button></div>`;
   if(st.history.length){h+='<div class="sec-h">دوراتك السابقة</div><div class="card" style="padding:2px 16px">'+st.history.map(c=>`<div class="up"><span>دورة ${N(c.cycle||1)}، ${fGs.format(parse(c.start))}</span><span>${N(c.full||0)} يوم كامل</span></div>`).join('')+'</div>'}
   h+=`<div class="sec-h">الفكرة</div><p class="small" style="line-height:1.8">٢١ يوم تغيير: العادات تدخل وحدة ورا وحدة. اللي تبنيها تبدأ على هدفها من يوم دخولها، واللي تتركها تنقطع كامل من أول يوم. بعدها متابعة لين يوم ٩٠. يوم ٢١ مراجعة، ويوم ٦٦ وقفة. والالتزام كامل: أي مخالفة في أي عادة ترجّع الرحلة كلها ليوم ١.</p>
-   <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:center"><button class="ghost danger" id="sReset">ابدأ من الصفر</button><span class="small muted">الإصدار ${N(VER)}</span></div>`;
+   <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:center"><button class="ghost danger" id="sReset">ابدأ من الصفر</button><span class="small muted">الإصدار ${D(VER).replace(/\./g,'٫')}</span></div>`;
   $('.sh-b',el).innerHTML=h;
   $$('[data-th]',el).forEach(b=>b.onclick=()=>{st.settings.theme=b.dataset.th;save();applyTheme();$$('[data-th]',el).forEach(o=>o.setAttribute('aria-pressed',o===b))});
   $$('[data-ds]',el).forEach(b=>b.onclick=()=>{const v=+b.dataset.ds;if(v)st.settings.dayStart=v;else delete st.settings.dayStart;save();sel=null;render();$$('[data-ds]',el).forEach(o=>o.setAttribute('aria-pressed',o===b))});
