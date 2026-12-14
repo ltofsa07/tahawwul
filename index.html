@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ma4/D4ZD/kPEm1633JT9vfrav7i/nBh5AvM4zeFEY5c='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; media-src blob:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1XLBVkLlmCHQOGpDlNxeMrEL2xfLg+QfOABIU39iwII='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; media-src blob:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
@@ -642,7 +642,7 @@ select.field{appearance:none;-webkit-appearance:none}
 
 <script>
 'use strict';
-const VER='1.8';
+const VER='1.8.1';
 const KEY='tahawwul-v1';
 const LEN=90, BUILD=21, AUTO=66;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1692,20 +1692,23 @@ const MSH=[[5,'٥ دقائق'],[15,'ربع ساعة'],[30,'نص ساعة'],[60,'
 const mtr=m=>{const n=[5,15,30,60].indexOf(m)+1;return `<span class="mtr" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`};
 // تذكيرات الآيفون عن طريق اختصار اسمه Tahawwul يستقبل {t: العنوان، d: التاريخ والوقت}
 const SC_NAME='Tahawwul';
-const scUrl=(t,d)=>'shortcuts://run-shortcut?name='+encodeURIComponent(SC_NAME)+'&input=text&text='+encodeURIComponent(JSON.stringify({t,d}));
+// الاختصارات ما تقرا التاريخ كنص، فنرسل كم دقيقة باقية (m) والاختصار يضيفها على الوقت الحالي
+const scMins=d=>{const [a,b]=d.split(' '),[hh,mm]=b.split(':').map(Number),x=parse(a);x.setHours(hh,mm,0,0);return Math.ceil((x-now())/60000)};
+const scUrl=(t,d)=>'shortcuts://run-shortcut?name='+encodeURIComponent(SC_NAME)+'&input=text&text='+encodeURIComponent(JSON.stringify({t,d,m:Math.max(1,scMins(d))}));
 function openScHelp(first){const el=$('#shSc');$('.sh-b',el).innerHTML=`<p style="font-size:15px;line-height:1.8">التطبيق ما يقدر يكتب في «التذكيرات» مباشرة، فنستخدم اختصار صغير تسويه مرة وحدة بس.</p>
   <ol class="scs">
-   <li>افتح تطبيق <b>الاختصارات</b>، واضغط <b>+</b> عشان تسوي اختصار جديد.</li>
-   <li>سمّه بالضبط: <code dir="ltr">${SC_NAME}</code></li>
-   <li>أضف إجراء <b>الحصول على قاموس من المدخل</b> <small class="en" dir="ltr">Get Dictionary from Input</small>، وخلّ مدخله <b>مدخل الاختصار</b> <small class="en" dir="ltr">Shortcut Input</small>.</li>
-   <li>أضف إجراء <b>الحصول على قيمة القاموس</b> <small class="en" dir="ltr">Get Dictionary Value</small>، واكتب المفتاح: <code dir="ltr">t</code></li>
-   <li>أضف إجراء <b>الحصول على قيمة القاموس</b> مرة ثانية، واكتب المفتاح: <code dir="ltr">d</code>. واضغط على كلمة «القاموس» فيه واختر <b>القاموس</b> اللي من الخطوة ٣، مو قيمة الخطوة ٤.</li>
-   <li>أضف إجراء <b>إضافة تذكير جديد</b> <small class="en" dir="ltr">Add New Reminder</small>. خلّ العنوان <b>قيمة القاموس</b> الأولى (t)، وفعّل <b>التنبيه</b> واختر الوقت <b>قيمة القاموس</b> الثانية (d).</li>
-   <li>احفظ. أول مرة يشتغل بيسألك تسمح له يوصل للتذكيرات، اسمح.</li>
+   <li>افتح <b>الاختصارات</b> واضغط <b>+</b>. اضغط الاسم فوق ← «إعادة تسمية»، واكتب بالضبط: <code dir="ltr">${SC_NAME}</code></li>
+   <li>أضف <b>«إحضار القاموس من الإدخال»</b> (من «برمجة نصية» ← القواميس)، واضغط «إدخال» فيه واختر <b>«إدخال الاختصار»</b>.</li>
+   <li>أضف <b>«إحضار قيمة القاموس»</b>، واكتب المفتاح <code dir="ltr">t</code>. وتأكد إن «قاموس» آخره عليها أيقونة الكتاب، وإذا باهتة: «تحديد متغير» ← فقاعة «قاموس».</li>
+   <li>أضف <b>«إحضار قيمة القاموس»</b> مرة ثانية، والمفتاح <code dir="ltr">m</code>، واربط «قاموس» آخره بنفس الطريقة.</li>
+   <li>أضف <b>«التاريخ»</b>، وخلّه «التاريخ الحالي».</li>
+   <li>أضف <b>«ضبط التاريخ»</b>: اختر «إضافة» و<b>«دقائق»</b>. مكان الرقم: «تحديد متغير» ← الفقاعة تحت سطر <code dir="ltr">m</code>. وآخره «التاريخ».</li>
+   <li>أضف <b>«تذكير جديد»</b>. العنوان: «تحديد متغير» ← الفقاعة تحت سطر <code dir="ltr">t</code>. وعند «عدم وجود تنبيه» اختر <b>«تنبيه»</b>، وبعدها اضغط الوقت ← «تحديد متغير» ← <b>«التاريخ بعد ضبطه»</b>.</li>
+   <li>اطلع واحفظ. أول مرة يسألك عن إذن التذكيرات، اسمح.</li>
   </ol>
   <p class="small muted" style="margin-top:10px">بعدها زر «لتذكيرات الآيفون» يفتح الاختصارات لحظة ويسوي التذكير بالعنوان والوقت.</p>
   <div style="display:grid;gap:10px;margin-top:16px"><button class="sec" id="scTest">جرّب الاختصار الحين</button><button class="pri" id="scOk">سوّيته، كمّل</button></div>`;
-  $('#scTest').onclick=()=>{const d=new Date(now().getTime()+5*60000);location.href=scUrl('تجربة من تحوّل',iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes()))};
+  $('#scTest').onclick=()=>{const d=new Date(now().getTime()+6*60000);location.href=scUrl('تجربة من تحوّل',iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes()))};
   $('#scOk').onclick=()=>{try{localStorage.setItem('tahawwul-sc','1')}catch(e){}closeSheet(el);toast(first?'تمام، اضغط «لتذكيرات الآيفون» مرة ثانية':'تمام')};openSheet(el)}
 function remTxt(rm){const d=parse(rm.at.slice(0,10)),[hh,mm]=rm.at.slice(11).split(':').map(Number);d.setHours(hh,mm);return (rm.rp==='d'?'كل يوم':rm.rp==='w'?'كل '+fW.format(d):fGs.format(d))+' الساعة '+fTime.format(d)}
 // كم مرة سوّيت المهمة المتكررة، ومتى
@@ -1788,6 +1791,7 @@ function openAlt(a){if(!a)return;const el=$('#shAlt'),x={...a};const nx=new Date
     $('#arHow').onclick=openScHelp;
     $('#arRm').onclick=()=>{if(r.rp!=='o')return;const at=r.d+'T'+r.t,t=(x.text.trim()||a.text).slice(0,120);
       if(!localStorage.getItem('tahawwul-sc')){openScHelp(true);return}
+      if(scMins(r.d+' '+r.t)<1){toast('الوقت هذا فات، اختر وقت جاي');return}
       const q=st.alts.find(z=>z.id===a.id);if(q){q.rem={at,rp:'o'};a.rem=q.rem;save();render()}
       location.href=scUrl(t,r.d+' '+r.t)};
     $('#arGo').onclick=async()=>{const at=r.d+'T'+r.t,tmp=Object.assign({},a,{text:x.text.trim()||a.text,mins:x.mins});const ok=await shareFile(altIcs(tmp,at,r.rp),'tahawwul-reminder.ics','text/calendar','تذكير '+tmp.text,'افتح الملف واختر «إضافة»');
